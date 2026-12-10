@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>本格サッカー検定</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:hidden;position:relative;font-family:'Inter','Noto Sans JP',sans-serif;background:#030b11;color:#f8fafc;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0%,rgba(16,185,129,.18),transparent 60%),linear-gradient(180deg,#061822,#030b11);overflow-x:hidden}
+.scr{width:100%;max-width:100%;overflow-x:hidden}
+.grid-bg{background-image:linear-gradient(to right,rgba(255,255,255,.024) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.024) 1px,transparent 1px);background-size:24px 24px}
+.t-b1{font-size:clamp(.65rem,3vw,.84rem);white-space:nowrap}
+.t-b2{font-size:clamp(.75rem,3.4vw,.96rem);white-space:nowrap}
+.t-h1{font-size:clamp(1.65rem,8.2vw,2.38rem);line-height:1.15;white-space:nowrap}
+.t-sub{font-size:clamp(.71rem,3.05vw,.9rem);white-space:nowrap}
+.t-note{font-size:clamp(.64rem,2.8vw,.78rem);white-space:nowrap}
+.m-ttl{font-size:clamp(.95rem,4.1vw,1.12rem);white-space:nowrap}
+.m-pil{font-size:clamp(.63rem,2.6vw,.74rem);white-space:nowrap}
+.m-dsc{font-size:clamp(.74rem,3.1vw,.84rem);line-height:1.55;word-break:keep-all;overflow-wrap:break-word}
+.swrap{word-break:normal;overflow-wrap:anywhere;line-break:strict;max-width:100%}
+.tinp{width:100%;max-width:100%;font-size:16px}
+svg{max-width:100%;height:auto;display:block}
+.ad-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;overflow:hidden}
+.ad-slot a{display:block;max-width:100%;line-height:0}
+.ad-slot a img{max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto}
+.ad-slot>img{width:1px!important;height:1px!important;position:absolute;opacity:0;pointer-events:none}
+@keyframes pulseR{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.48)}50%{box-shadow:0 0 22px 4px rgba(16,185,129,.22)}}
+.glow{animation:pulseR 2.4s infinite}
+</style>
+</head>
+<body class="grid-bg">
+<div class="app px-3 py-3 sm:px-4 sm:py-4">
+
+<!-- 1. タイトル画面 -->
+<section id="scr-title" class="scr flex-1 flex flex-col justify-between py-1">
+  <div class="pt-1">
+    <div class="rounded-2xl bg-slate-900/90 border border-emerald-400/35 px-2.5 py-2.5 text-center shadow-lg">
+      <div class="t-b1 text-emerald-300 font-bold">図解と解説でプレーの原理がわかる</div>
+      <div class="t-b2 text-white font-extrabold mt-0.5">実践サッカー知識が身につく</div>
+    </div>
+  </div>
+
+  <div class="flex flex-col items-center text-center my-auto py-3">
+    <div class="w-32 h-32 sm:w-36 sm:h-36 mb-3 flex items-center justify-center">
+      <svg viewBox="0 0 180 180" style="width:100%;max-width:144px;margin:0 auto" aria-label="立体サッカーボール">
+        <defs>
+          <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="50%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/></linearGradient>
+          <linearGradient id="yRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient>
+          <radialGradient id="sW" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="#f1f5f9"/><stop offset="82%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/></radialGradient>
+          <radialGradient id="sB" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#334155"/><stop offset="55%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/></radialGradient>
+          <radialGradient id="sHi" cx="34%" cy="24%" r="50%"><stop offset="0%" stop-color="rgba(255,255,255,.78)"/><stop offset="45%" stop-color="rgba(255,255,255,.2)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient>
+          <radialGradient id="sSh" cx="50%" cy="50%" r="50%"><stop offset="72%" stop-color="rgba(2,6,23,0)"/><stop offset="93%" stop-color="rgba(2,6,23,.34)"/><stop offset="100%" stop-color="rgba(2,6,23,.62)"/></radialGradient>
+          <clipPath id="bClip"><circle cx="90" cy="90" r="64"/></clipPath>
+        </defs>
+        <circle cx="90" cy="90" r="85" fill="rgba(16,185,129,.12)"/>
+        <circle cx="90" cy="90" r="81" fill="none" stroke="url(#gRing)" stroke-width="5"/>
+        <circle cx="90" cy="90" r="75" fill="#062019" stroke="url(#yRing)" stroke-width="2"/>
+        <circle cx="90" cy="90" r="70" fill="none" stroke="rgba(110,231,183,.35)" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <g clip-path="url(#bClip)">
+          <circle cx="90" cy="90" r="64" fill="url(#sW)"/>
+          <g stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <line x1="90" y1="69" x2="90" y2="44"/><line x1="110" y1="83" x2="133" y2="73"/><line x1="102" y1="107" x2="117" y2="128"/><line x1="78" y1="107" x2="63" y2="128"/><line x1="70" y1="83" x2="47" y2="73"/>
+            <polyline points="72,33 90,44 108,33"/><polyline points="133,54 133,73 149,85"/><polyline points="135,126 117,128 111,146"/><polyline points="69,146 63,128 45,126"/><polyline points="31,85 47,73 47,54"/>
+          </g>
+          <g stroke="rgba(255,255,255,.7)" stroke-width=".9" stroke-dasharray="2.2,2.8" fill="none">
+            <line x1="90" y1="69" x2="90" y2="44"/><line x1="110" y1="83" x2="133" y2="73"/><line x1="102" y1="107" x2="117" y2="128"/><line x1="78" y1="107" x2="63" y2="128"/><line x1="70" y1="83" x2="47" y2="73"/>
+          </g>
+          <polygon points="90,69 110,83 102,107 78,107 70,83" fill="url(#sB)" stroke="#0f172a" stroke-width="1.5"/>
+          <polygon points="90,72.5 106.5,84.5 100,104 80,104 73.5,84.5" fill="none" stroke="rgba(148,163,184,.35)" stroke-width=".9" stroke-dasharray="2,2"/>
+          <polygon points="90,44 108,33 102,22 78,22 72,33" fill="url(#sB)"/>
+          <polygon points="133,73 149,85 156,70 146,50 133,54" fill="url(#sB)"/>
+          <polygon points="117,128 135,126 144,141 125,154 111,146" fill="url(#sB)"/>
+          <polygon points="63,128 69,146 55,154 36,141 45,126" fill="url(#sB)"/>
+          <polygon points="47,73 47,54 34,50 24,70 31,85" fill="url(#sB)"/>
+          <circle cx="90" cy="90" r="64" fill="url(#sSh)"/>
+          <circle cx="90" cy="90" r="64" fill="url(#sHi)"/>
+        </g>
+        <circle cx="90" cy="90" r="64" fill="none" stroke="#0f172a" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <h1 class="t-h1 font-black text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-emerald-300 tracking-tight px-1">
+      本格サッカー検定
+    </h1>
+    <p class="t-sub text-slate-200 font-bold mt-2.5 px-1">
+      実践的なサッカー知識が楽しく身につく
+    </p>
+    <div class="flex flex-wrap justify-center gap-1.5 mt-3.5 px-1">
+      <span class="px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-emerald-300 whitespace-nowrap">⚽ サッカー理解</span>
+      <span class="px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-sky-300 whitespace-nowrap">📋 コーチング法</span>
+      <span class="px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-amber-300 whitespace-nowrap">🌱 発育・発達</span>
+      <span class="px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-rose-300 whitespace-nowrap">🩺 安全管理</span>
+      <span class="px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-purple-300 whitespace-nowrap">🤝 チーム運営</span>
+    </div>
+  </div>
+
+  <div class="pb-2">
+    <button id="btn-kickoff" type="button" class="glow w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 active:scale-[0.98] transition text-slate-950 font-black text-lg sm:text-xl tracking-wider shadow-xl flex items-center justify-center gap-2 cursor-pointer">
+      ▶ KICK OFF!
+    </button>
+    <p class="t-note text-slate-400 font-semibold text-center mt-2.5">
+      ※「KICK OFF!」タップで効果音が鳴ります
+    </p>
+  </div>
+</section>
+
+<!-- 2. モード＆出題数選択画面 -->
+<section id="scr-mode" class="scr hidden flex-1 flex flex-col justify-between py-1">
+  <div class="space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <button id="btn-back-title" type="button" class="px-3 py-2 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-xs font-bold active:scale-95 transition cursor-pointer whitespace-nowrap">
+        ← タイトルへ
+      </button>
+      <button id="btn-sound" type="button" class="px-3 py-2 rounded-xl bg-slate-800/90 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold active:scale-95 transition cursor-pointer whitespace-nowrap">
+        🔊 効果音ON
+      </button>
+    </div>
+
+    <div class="rounded-2xl bg-slate-900/90 border border-slate-700/80 p-3 shadow-md">
+      <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+        <span class="text-xs sm:text-sm font-extrabold text-white whitespace-nowrap">出題数を選択</span>
+        <span id="badge-count" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold whitespace-nowrap">
+          選択中：10問
+        </span>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-cnt="10" class="cnt-btn py-2.5 px-2 rounded-xl font-extrabold text-sm transition cursor-pointer border bg-emerald-500 text-slate-950 border-emerald-300 shadow">10問</button>
+        <button type="button" data-cnt="30" class="cnt-btn py-2.5 px-2 rounded-xl font-extrabold text-sm transition cursor-pointer border bg-slate-800/90 text-slate-200 border-slate-700">30問</button>
+        <button type="button" data-cnt="50" class="cnt-btn py-2.5 px-2 rounded-xl font-extrabold text-sm transition cursor-pointer border bg-slate-800/90 text-slate-200 border-slate-700">50問</button>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 px-0.5">
+      <h2 class="text-xs sm:text-sm font-extrabold text-slate-300">学習モードを選択</h2>
+      <button id="btn-open-pass" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold active:scale-95 transition cursor-pointer whitespace-nowrap">
+        🔑 パスコード解除
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 gap-2.5">
+      <button id="btn-basic" type="button" class="min-h-[108px] text-left rounded-2xl bg-slate-900/95 border border-emerald-400/50 active:scale-[0.99] transition p-3.5 shadow-lg flex flex-col justify-between cursor-pointer">
+        <div class="flex items-center justify-between gap-2">
+          <span class="m-ttl font-black text-white">ベーシックモード</span>
+          <span class="m-pil px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold">FREE・無料</span>
+        </div>
+        <p class="m-dsc text-slate-300 mt-1.5">
+          プレイヤー向け（出題：サッカー理解）。<br>パスの質、サポートの質、攻守の優先順位を習得。
+        </p>
+      </button>
+
+      <button id="btn-coach" type="button" class="min-h-[108px] text-left rounded-2xl bg-slate-900/95 border border-amber-400/40 active:scale-[0.99] transition p-3.5 shadow-lg flex flex-col justify-between cursor-pointer">
+        <div class="flex items-center justify-between gap-2">
+          <span class="m-ttl font-black text-white flex items-center gap-1.5"><span id="ico-coach">🔒</span><span>指導者モード</span></span>
+          <span id="bdg-coach" class="m-pil px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-extrabold">LOCKED・有料版</span>
+        </div>
+        <p class="m-dsc text-slate-300 mt-1.5">
+          指導者向け（コーチング・発育・安全・運営）。<br>練習設計、声かけ、安全管理、チーム運営を習得。
+        </p>
+      </button>
+
+      <button id="btn-master" type="button" class="min-h-[108px] text-left rounded-2xl bg-slate-900/95 border border-purple-400/40 active:scale-[0.99] transition p-3.5 shadow-lg flex flex-col justify-between cursor-pointer">
+        <div class="flex items-center justify-between gap-2">
+          <span class="m-ttl font-black text-white flex items-center gap-1.5"><span id="ico-master">🔒</span><span>マスターモード</span></span>
+          <span id="bdg-master" class="m-pil px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300 font-extrabold">LOCKED・有料版</span>
+        </div>
+        <p class="m-dsc text-slate-300 mt-1.5">
+          総合検定（全5ジャンル均等出題）。<br>総合力診断と5角形レーダーチャート分析。
+        </p>
+      </button>
+    </div>
+
+    <!-- 無料版広告枠1（パスコード解除で自動非表示） -->
+    <div id="ad-mode-box" class="relative rounded-xl bg-slate-900/85 border border-slate-700/80 p-2 text-center shadow">
+      <div class="text-[9px] font-bold tracking-wider text-slate-400 mb-1">PR・おすすめ情報</div>
+      <div class="ad-slot">
+        <a href="https://px.a8.net/svt/ejp?a8mat=4BIND3+B7NWXE+4ABU+67JU9" rel="nofollow" target="_blank">
+          <img border="0" width="320" height="50" alt="" src="https://www22.a8.net/svt/bgt?aid=261210567678&wid=001&eno=01&mid=s00000020001001043000&mc=1">
+        </a>
+        <img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIND3+B7NWXE+4ABU+67JU9" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="pt-3 pb-1 text-center">
+    <p class="text-[11px] text-slate-400">※パスコード解除で指導者モード・マスターモードが解放されます</p>
+  </div>
+</section>
+
+<!-- 3. 出題＆即時解説画面 -->
+<section id="scr-quiz" class="scr hidden flex-1 flex flex-col py-1">
+  <div class="rounded-2xl bg-slate-900/95 border border-slate-700/80 p-2.5 mb-3 shadow space-y-2">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <button id="btn-quit" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold active:scale-95 transition cursor-pointer whitespace-nowrap shrink-0">✕ 中断</button>
+        <span id="q-mode" class="text-xs font-extrabold text-slate-200 truncate">ベーシック</span>
+      </div>
+      <span id="q-num" class="text-xs font-black text-white whitespace-nowrap">1 / 10</span>
+    </div>
+    <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800">
+      <span id="q-genre" class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold truncate">📂 サッカー理解</span>
+      <span id="q-type" class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[11px] font-extrabold whitespace-nowrap shrink-0">4択</span>
+    </div>
+    <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+      <div id="q-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width:10%"></div>
+    </div>
+  </div>
+
+  <div class="rounded-2xl bg-slate-900/95 border border-slate-700/80 p-3.5 shadow-lg mb-3">
+    <p id="q-text" class="swrap text-sm sm:text-base font-bold text-white leading-relaxed"></p>
+    <div id="q-diag" class="hidden mt-3 p-2 rounded-xl bg-slate-950/90 border border-slate-800 overflow-hidden"></div>
+  </div>
+
+  <div id="q-opts" class="space-y-2.5 mb-3"></div>
+
+  <div id="q-sub-box" class="hidden mb-3">
+    <button id="btn-submit" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-base shadow-lg active:scale-[0.98] transition cursor-pointer">
+      回答する
+    </button>
+  </div>
+
+  <div id="q-fb" class="hidden rounded-2xl border p-3.5 shadow-xl mb-3">
+    <div id="fb-title" class="text-base sm:text-lg font-black mb-2"></div>
+    <div id="fb-ans-box" class="swrap text-xs space-y-1.5 rounded-xl bg-slate-950/85 border border-slate-800 p-2.5 mb-2.5">
+      <div id="fb-user" class="swrap text-slate-300 font-bold"></div>
+      <div id="fb-ans" class="swrap text-emerald-300 font-extrabold"></div>
+    </div>
+    <div class="swrap text-xs sm:text-sm text-slate-200 leading-relaxed">
+      <span class="inline-block text-xs font-extrabold text-sky-300 bg-sky-500/15 border border-sky-400/30 px-2 py-0.5 rounded mr-1.5 mb-1">💡 解説</span>
+      <span id="fb-exp" class="swrap"></span>
+    </div>
+    <button id="btn-next" type="button" class="w-full mt-3.5 py-3.5 px-4 rounded-xl bg-white text-slate-950 font-black text-sm sm:text-base shadow active:scale-[0.98] transition cursor-pointer">
+      次の問題へ ▶
+    </button>
+  </div>
+</section>
+
+<!-- 4. 結果発表＆復習画面 -->
+<section id="scr-result" class="scr hidden flex-1 flex flex-col py-1 space-y-3">
+  <div class="rounded-2xl bg-slate-900/95 border border-emerald-400/40 p-4 text-center shadow-xl">
+    <span id="r-mode" class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold mb-2">結果</span>
+    <div class="text-3xl sm:text-4xl font-black text-white">
+      <span id="r-score" class="text-emerald-400">0</span> / <span id="r-total">10</span> 問正解
+    </div>
+    <div class="mt-2 flex items-center justify-center gap-2 flex-wrap">
+      <span id="r-acc" class="px-2.5 py-0.5 rounded-lg bg-slate-800 text-sky-300 text-xs font-extrabold">正答率 0%</span>
+      <span id="r-rank" class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold">ランク：B</span>
+    </div>
+    <p id="r-msg" class="swrap text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed"></p>
+  </div>
+
+  <div id="r-radar-box" class="hidden rounded-2xl bg-slate-900/95 border border-purple-400/40 p-3.5 shadow-lg">
+    <h3 class="text-sm font-black text-purple-300 mb-1">📊 マスター総合診断（5軸レーダーチャート）</h3>
+    <div id="r-radar" class="flex justify-center py-1 overflow-hidden"></div>
+  </div>
+
+  <div class="rounded-2xl bg-slate-900/95 border border-slate-700/80 p-3.5 shadow-lg">
+    <h3 class="text-sm font-black text-white mb-2.5">📂 ジャンル別正答率</h3>
+    <div id="r-genres" class="space-y-2.5"></div>
+  </div>
+
+  <div class="rounded-2xl bg-slate-900/95 border border-slate-700/80 p-3 shadow-lg space-y-2.5">
+    <h3 class="text-sm font-black text-white">📝 振り返り・解説一覧</h3>
+    <div class="grid grid-cols-2 gap-2">
+      <button id="tab-wrong" type="button" class="py-2.5 px-2 rounded-xl font-extrabold text-xs border transition cursor-pointer bg-rose-500/20 border-rose-400/50 text-rose-200">間違えた問題のみ</button>
+      <button id="tab-all" type="button" class="py-2.5 px-2 rounded-xl font-extrabold text-xs border transition cursor-pointer bg-slate-800 border-slate-700 text-slate-300">すべて</button>
+    </div>
+    <div id="r-reviews" class="space-y-2.5 pt-1"></div>
+  </div>
+
+  <!-- 無料版広告枠2（パスコード解除で自動非表示） -->
+  <div id="ad-result-box" class="relative rounded-xl bg-slate-900/85 border border-slate-700/80 p-2 text-center shadow">
+    <div class="text-[9px] font-bold tracking-wider text-slate-400 mb-1">PR・おすすめ情報</div>
+    <div class="ad-slot">
+      <a href="https://px.a8.net/svt/ejp?a8mat=4BIND3+B7NWXE+4ABU+61Z81" rel="nofollow" target="_blank">
+        <img border="0" width="320" height="50" alt="" src="https://www20.a8.net/svt/bgt?aid=261210567678&wid=001&eno=01&mid=s00000020001001017000&mc=1">
+      </a>
+      <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIND3+B7NWXE+4ABU+61Z81" alt="">
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-2.5 pt-1 pb-3">
+    <button id="btn-retry" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-base shadow-lg active:scale-[0.98] transition cursor-pointer">
+      同じ設定でもう一度挑戦する
+    </button>
+    <button id="btn-modes" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-slate-800 border border-slate-600 text-white font-extrabold text-sm sm:text-base active:scale-[0.98] transition cursor-pointer">
+      モード選択へ戻る
+    </button>
+  </div>
+</section>
+
+<!-- モーダル：パスコード入力 -->
+<div id="mdl-pass" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+  <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-amber-400/50 p-4 shadow-2xl">
+    <h3 class="text-base font-black text-white">🔑 有料モード解除</h3>
+    <p class="swrap text-xs text-slate-300 mt-1.5 leading-relaxed">
+      シリアルコード（SC-XXXX-XXXX）またはパスコードを入力すると「指導者モード」と「マスターモード」が永続解放され広告も非表示になります。
+    </p>
+    <a href="https://ksports.shopselect.net/items/168627821" target="_blank" rel="noopener noreferrer" class="mt-3 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-500 active:scale-[0.98] transition text-white font-black text-xs shadow-lg flex items-center justify-center gap-1.5">
+      🛒 BASEでパスコードを購入する
+    </a>
+    <input id="inp-pass" type="text" autocomplete="off" placeholder="パスコードまたは SC-XXXX-XXXX" class="tinp mt-3 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-white font-bold">
+    <p id="err-pass" class="hidden text-xs font-bold text-rose-400 mt-1.5">パスコードまたはシリアルコードが一致しません。</p>
+    <div class="grid grid-cols-2 gap-2 mt-3.5">
+      <button id="btn-pass-no" type="button" class="py-2.5 px-3 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs cursor-pointer">キャンセル</button>
+      <button id="btn-pass-ok" type="button" class="py-2.5 px-3 rounded-xl bg-amber-400 text-slate-950 font-black text-xs cursor-pointer">解除する</button>
+    </div>
+  </div>
+</div>
+
+<!-- モーダル：中断確認 -->
+<div id="mdl-quit" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+  <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-4 shadow-2xl">
+    <h3 class="text-base font-black text-white">クイズを中断しますか？</h3>
+    <p class="swrap text-xs text-slate-300 mt-1.5 leading-relaxed">現在の解答状況は破棄され、モード選択画面へ戻ります。</p>
+    <div class="grid grid-cols-2 gap-2 mt-4">
+      <button id="btn-quit-no" type="button" class="py-2.5 px-3 rounded-xl bg-slate-800 text-slate-200 font-bold text-xs cursor-pointer">続ける</button>
+      <button id="btn-quit-ok" type="button" class="py-2.5 px-3 rounded-xl bg-rose-500 text-white font-black text-xs cursor-pointer">中断して戻る</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+'use strict';
+
+/* ===== 1. Web Audio API 効果音 ===== */
+var actx=null,sfxOn=true;
+function getCtx(){
+  try{
+    var C=window.AudioContext||window.webkitAudioContext;
+    if(!C)return null;
+    if(!actx)actx=new C();
+    if(actx.state==='suspended')actx.resume();
+    return actx;
+  }catch(e){return null;}
+}
+function tone(f,off,dur,tp,g,ef){
+  if(!sfxOn)return;
+  try{
+    var c=getCtx();if(!c)return;
+    var t=c.currentTime+(off||0),o=c.createOscillator(),gn=c.createGain();
+    o.type=tp||'sine';o.frequency.setValueAtTime(f,t);
+    if(ef)o.frequency.exponentialRampToValueAtTime(ef,t+dur);
+    gn.gain.setValueAtTime(.0001,t);
+    gn.gain.linearRampToValueAtTime(g||.14,t+.015);
+    gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(gn);gn.connect(c.destination);o.start(t);o.stop(t+dur+.01);
+  }catch(e){}
+}
+function playWhistle(){
+  if(!sfxOn)return;
+  try{
+    var c=getCtx();if(!c)return;
+    var t=c.currentTime,d=.62;
+    var o1=c.createOscillator(),o2=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),mg=c.createGain();
+    o1.type='sine';o2.type='triangle';lfo.type='sine';
+    o1.frequency.setValueAtTime(2740,t);o1.frequency.exponentialRampToValueAtTime(2970,t+.06);o1.frequency.exponentialRampToValueAtTime(2560,t+d);
+    o2.frequency.setValueAtTime(2880,t);o2.frequency.exponentialRampToValueAtTime(3090,t+.06);o2.frequency.exponentialRampToValueAtTime(2680,t+d);
+    lfo.frequency.setValueAtTime(42,t);lg.gain.setValueAtTime(70,t);
+    lfo.connect(lg);lg.connect(o1.frequency);lg.connect(o2.frequency);
+    mg.gain.setValueAtTime(.001,t);mg.gain.linearRampToValueAtTime(.22,t+.03);mg.gain.setValueAtTime(.2,t+d-.1);mg.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o1.connect(mg);o2.connect(mg);mg.connect(c.destination);
+    o1.start(t);o2.start(t);lfo.start(t);o1.stop(t+d);o2.stop(t+d);lfo.stop(t+d);
+  }catch(e){}
+}
+function playTap(){tone(740,0,.06,'sine',.12,980);}
+function playStep(i){var s=[523.25,587.33,659.25,783.99,880];tone(s[Math.min(i,4)],0,.11,'triangle',.15);}
+function playOk(){tone(659.25,0,.13,'sine',.17);tone(880,.11,.28,'sine',.19);}
+function playNg(){tone(164.81,0,.16,'triangle',.18,150);tone(130.81,.14,.28,'triangle',.18,118);}
+function playUnlock(){tone(523.25,0,.1,'sine',.15);tone(659.25,.09,.1,'sine',.15);tone(783.99,.18,.1,'sine',.15);tone(1046.5,.27,.3,'sine',.18);}
+function playFanfare(){tone(523.25,0,.12,'triangle',.15);tone(659.25,.11,.12,'triangle',.15);tone(783.99,.22,.12,'triangle',.15);tone(1046.5,.34,.42,'triangle',.2);}
+
+/* ===== 2. ネタバレなしSVG図解（16種） ===== */
+var SS='style="width:100%;max-width:260px;height:auto;display:block;margin:0 auto"';
+var DIAGS={
+  zones:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0d4a34" stroke="#6ee7b7" stroke-width="2"/><rect x="70" y="10" width="60" height="145" fill="rgba(250,204,21,.22)"/><rect x="190" y="10" width="60" height="145" fill="rgba(250,204,21,.22)"/><line x1="70" y1="10" x2="70" y2="155" stroke="#a7f3d0" stroke-dasharray="4,3"/><line x1="130" y1="10" x2="130" y2="155" stroke="#a7f3d0" stroke-dasharray="4,3"/><line x1="190" y1="10" x2="190" y2="155" stroke="#a7f3d0" stroke-dasharray="4,3"/><line x1="250" y1="10" x2="250" y2="155" stroke="#a7f3d0" stroke-dasharray="4,3"/><text x="40" y="86" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">外レーン</text><text x="100" y="86" fill="#fde047" font-size="15" font-weight="900" text-anchor="middle">?</text><text x="160" y="86" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">中央</text><text x="220" y="86" fill="#fde047" font-size="15" font-weight="900" text-anchor="middle">?</text><text x="280" y="86" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">外レーン</text></svg>',
+  pfoot:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0d4a34" stroke="#6ee7b7" stroke-width="2"/><circle cx="72" cy="112" r="13" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="72" y="116" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">A</text><circle cx="205" cy="64" r="13" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="205" y="68" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">B</text><circle cx="175" cy="94" r="12" fill="#f43f5e" stroke="#fff" stroke-width="2"/><text x="175" y="98" fill="#fff" font-size="10" font-weight="900" text-anchor="middle">DF</text><line x1="84" y1="105" x2="215" y2="53" stroke="#fde047" stroke-width="2.5"/><polygon points="220,51 210,50 214,59" fill="#fde047"/><text x="242" y="46" fill="#fde047" font-size="10" font-weight="900" text-anchor="middle">進行側の足</text></svg>',
+  shadow:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0d4a34" stroke="#6ee7b7" stroke-width="2"/><polygon points="145,82 278,32 278,132" fill="rgba(15,23,42,.58)"/><circle cx="62" cy="82" r="13" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="62" y="86" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">A</text><circle cx="145" cy="82" r="13" fill="#f43f5e" stroke="#fff" stroke-width="2"/><text x="145" y="86" fill="#fff" font-size="10" font-weight="900" text-anchor="middle">DF</text><circle cx="246" cy="82" r="13" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="246" y="86" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">B</text><line x1="130" y1="82" x2="82" y2="82" stroke="#fde047" stroke-width="2.5"/><text x="206" y="86" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">背後の影</text></svg>',
+  orun:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0d4a34" stroke="#6ee7b7" stroke-width="2"/><circle cx="135" cy="86" r="13" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="135" y="90" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">A</text><circle cx="185" cy="80" r="13" fill="#f43f5e" stroke="#fff" stroke-width="2"/><text x="185" y="84" fill="#fff" font-size="10" font-weight="900" text-anchor="middle">DF</text><circle cx="72" cy="118" r="13" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="72" y="122" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">B</text><path d="M 78 103 Q 118 24 240 36" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="5,3"/><polygon points="247,37 236,31 237,42" fill="#fde047"/><text x="165" y="26" fill="#fde047" font-size="12" font-weight="900" text-anchor="middle">外側を追い越す動き</text></svg>',
+  irun:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0d4a34" stroke="#6ee7b7" stroke-width="2"/><circle cx="135" cy="46" r="13" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="135" y="50" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">A</text><circle cx="185" cy="50" r="13" fill="#f43f5e" stroke="#fff" stroke-width="2"/><text x="185" y="54" fill="#fff" font-size="10" font-weight="900" text-anchor="middle">DF</text><circle cx="72" cy="94" r="13" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="72" y="98" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">B</text><path d="M 86 96 Q 160 126 242 100" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="5,3"/><polygon points="248,98 237,95 240,105" fill="#fde047"/><text x="165" y="136" fill="#fde047" font-size="12" font-weight="900" text-anchor="middle">内側を追い越す動き</text></svg>',
+  third:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0d4a34" stroke="#6ee7b7" stroke-width="2"/><circle cx="65" cy="112" r="12" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="65" y="116" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">1</text><circle cx="170" cy="50" r="12" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="170" y="54" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">2</text><circle cx="135" cy="120" r="12" fill="#fde047" stroke="#0f172a" stroke-width="2"/><text x="135" y="124" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">3</text><circle cx="155" cy="84" r="11" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/><text x="155" y="88" fill="#fff" font-size="9" font-weight="900" text-anchor="middle">DF</text><line x1="75" y1="105" x2="158" y2="57" stroke="#fff" stroke-width="2"/><line x1="178" y1="60" x2="232" y2="110" stroke="#fff" stroke-width="2"/><path d="M 148 120 L 228 116" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4,3"/></svg>',
+  diam:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0d4a34" stroke="#6ee7b7" stroke-width="2"/><polygon points="75,82 160,32 245,82 160,132" fill="rgba(56,189,248,.16)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3"/><circle cx="75" cy="82" r="12" fill="#fde047" stroke="#0f172a" stroke-width="2"/><text x="75" y="86" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">A</text><circle cx="160" cy="32" r="12" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="160" y="36" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">B</text><circle cx="160" cy="132" r="12" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="160" y="136" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">C</text><circle cx="245" cy="82" r="12" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="245" y="86" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">D</text><circle cx="155" cy="82" r="11" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/><text x="155" y="86" fill="#fff" font-size="9" font-weight="900" text-anchor="middle">DF</text></svg>',
+  offside:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0d4a34" stroke="#6ee7b7" stroke-width="2"/><line x1="210" y1="10" x2="210" y2="155" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5,4"/><circle cx="290" cy="82" r="11" fill="#facc15" stroke="#0f172a" stroke-width="2"/><text x="290" y="86" fill="#0f172a" font-size="9" font-weight="900" text-anchor="middle">GK</text><circle cx="210" cy="52" r="11" fill="#f43f5e"/><circle cx="210" cy="114" r="11" fill="#f43f5e"/><circle cx="148" cy="102" r="11" fill="#38bdf8"/><text x="148" y="106" fill="#0f172a" font-size="9" font-weight="900" text-anchor="middle">A</text><circle cx="238" cy="56" r="11" fill="#38bdf8"/><text x="238" y="60" fill="#0f172a" font-size="9" font-weight="900" text-anchor="middle">B</text><line x1="158" y1="95" x2="225" y2="61" stroke="#fde047" stroke-width="2.5"/></svg>',
+  cov:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0d4a34" stroke="#6ee7b7" stroke-width="2"/><circle cx="82" cy="54" r="12" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="82" y="58" fill="#0f172a" font-size="9" font-weight="900" text-anchor="middle">FW</text><circle cx="135" cy="58" r="12" fill="#f43f5e" stroke="#fff" stroke-width="2"/><text x="135" y="62" fill="#fff" font-size="9" font-weight="900" text-anchor="middle">D1</text><circle cx="198" cy="104" r="12" fill="#f43f5e" stroke="#fde047" stroke-width="2.5"/><text x="198" y="108" fill="#fff" font-size="9" font-weight="900" text-anchor="middle">D2</text><line x1="146" y1="66" x2="186" y2="95" stroke="#fde047" stroke-width="2" stroke-dasharray="4,3"/><text x="236" y="108" fill="#fde047" font-size="11" font-weight="900" text-anchor="middle">役割?</text></svg>',
+  phases:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/><rect x="22" y="64" width="76" height="36" rx="8" fill="#0284c7"/><text x="60" y="86" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">局面 ①</text><rect x="222" y="64" width="76" height="36" rx="8" fill="#e11d48"/><text x="260" y="86" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">局面 ③</text><rect x="114" y="20" width="92" height="34" rx="8" fill="#d97706"/><text x="160" y="41" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">切替 ② (?)</text><rect x="114" y="110" width="92" height="34" rx="8" fill="#059669"/><text x="160" y="131" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">切替 ④ (?)</text></svg>',
+  cpress:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0d4a34" stroke="#6ee7b7" stroke-width="2"/><circle cx="160" cy="82" r="44" fill="rgba(250,204,21,.14)" stroke="#fde047" stroke-width="2" stroke-dasharray="4,3"/><circle cx="160" cy="82" r="11" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="160" y="86" fill="#0f172a" font-size="9" font-weight="900" text-anchor="middle">相手</text><circle cx="122" cy="56" r="11" fill="#f43f5e"/><circle cx="198" cy="56" r="11" fill="#f43f5e"/><circle cx="132" cy="112" r="11" fill="#f43f5e"/><circle cx="192" cy="110" r="11" fill="#f43f5e"/></svg>',
+  ssg:'<svg viewBox="0 0 320 165" '+SS+'><rect x="20" y="12" width="280" height="140" rx="8" fill="#0d4a34" stroke="#6ee7b7" stroke-width="2"/><line x1="160" y1="12" x2="160" y2="152" stroke="#a7f3d0" stroke-width="1.5"/><circle cx="160" cy="82" r="22" fill="none" stroke="#a7f3d0" stroke-width="1.5"/><circle cx="92" cy="50" r="11" fill="#38bdf8"/><circle cx="92" cy="114" r="11" fill="#38bdf8"/><circle cx="135" cy="82" r="11" fill="#38bdf8"/><circle cx="228" cy="50" r="11" fill="#f43f5e"/><circle cx="228" cy="114" r="11" fill="#f43f5e"/><circle cx="185" cy="82" r="11" fill="#f43f5e"/><text x="160" y="30" fill="#fde047" font-size="12" font-weight="900" text-anchor="middle">3 vs 3</text></svg>',
+  scam:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/><line x1="42" y1="134" x2="295" y2="134" stroke="#64748b" stroke-width="1.5"/><line x1="42" y1="20" x2="42" y2="134" stroke="#64748b" stroke-width="1.5"/><path d="M 42 134 Q 110 22 165 25 Q 210 30 285 78" fill="none" stroke="#a855f7" stroke-width="2.5"/><text x="162" y="20" fill="#d8b4fe" font-size="11" font-weight="900">A</text><path d="M 42 134 Q 95 46 165 40 L 285 38" fill="none" stroke="#38bdf8" stroke-width="3"/><text x="235" y="33" fill="#7dd3fc" font-size="11" font-weight="900">B</text><path d="M 42 134 Q 115 96 175 86 Q 225 76 285 44" fill="none" stroke="#34d399" stroke-width="2.5"/><text x="230" y="68" fill="#6ee7b7" font-size="11" font-weight="900">C</text><path d="M 42 134 L 185 128 Q 235 110 285 50" fill="none" stroke="#f43f5e" stroke-width="2.5"/><text x="255" y="110" fill="#fda4af" font-size="11" font-weight="900">D</text></svg>',
+  phv:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/><line x1="40" y1="132" x2="290" y2="132" stroke="#64748b" stroke-width="1.5"/><path d="M 45 100 Q 115 94 150 68 Q 180 24 202 30 Q 230 50 280 120" fill="none" stroke="#fde047" stroke-width="3"/><line x1="190" y1="26" x2="190" y2="132" stroke="#f43f5e" stroke-dasharray="4,3"/><circle cx="190" cy="28" r="5" fill="#f43f5e"/><text x="190" y="20" fill="#fda4af" font-size="11" font-weight="900" text-anchor="middle">最大発育ピーク</text></svg>',
+  wbgt:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="1.5"/><rect x="26" y="22" width="268" height="25" rx="5" fill="#e11d48"/><text x="160" y="39" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">最上位（原則運動中止）：? ℃以上</text><rect x="26" y="53" width="268" height="25" rx="5" fill="#ea580c"/><text x="160" y="70" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">厳重警戒：28〜31℃未満</text><rect x="26" y="84" width="268" height="25" rx="5" fill="#ca8a04"/><text x="160" y="101" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">警戒：25〜28℃未満</text><rect x="26" y="115" width="268" height="25" rx="5" fill="#0284c7"/><text x="160" y="132" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">注意：21〜25℃未満</text></svg>',
+  bolt:'<svg viewBox="0 0 320 165" '+SS+'><rect x="10" y="10" width="300" height="145" rx="8" fill="#0f172a" stroke="#fde047" stroke-width="1.5"/><circle cx="72" cy="82" r="24" fill="#1e293b" stroke="#fde047" stroke-width="2"/><text x="72" y="89" font-size="20" text-anchor="middle">⚡</text><line x1="102" y1="82" x2="152" y2="82" stroke="#fde047" stroke-width="2" stroke-dasharray="4,3"/><text x="127" y="70" fill="#fde047" font-size="12" font-weight="900" text-anchor="middle">? 秒</text><circle cx="182" cy="82" r="24" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="182" y="89" font-size="20" text-anchor="middle">🔊</text><rect x="224" y="56" width="74" height="52" rx="8" fill="#065f46" stroke="#34d399" stroke-width="2"/><text x="261" y="86" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">建物退避</text></svg>'
+};
+
+/* ===== 3. 全220問データベース [g, t, q, opts, ans, exp, diag] ===== */
+var GENRES=['サッカー理解','コーチング法','子どもの発育・発達','安全管理','チームマネジメント'];
+var DB=[
+  /* --- 0: サッカー理解 (60問) --- */
+  [0,'t','ボールを受ける前に首を振って周囲の状況を把握する動作をカタカナで何と言いますか？',null,'スキャン','ボール移動中に周囲をスキャン（首振り）することで、受けた瞬間に最適な判断を下せます。',null],
+  [0,'t','GKやDFからパスをつないで攻撃を組み立てていく戦術行動をカタカナで何と言いますか？',null,'ビルドアップ','ビルドアップでは幅と深さを作り、相手のプレスを剥がして前進する狙いがあります。',null],
+  [0,'s','【パスの質】図のように味方Bが前向きにターンして前進したい状況で、Aが出すべきパスの狙い場所はどこですか？',['相手DFから遠い側の足（進行方向側の足）へメッセージ性を持って出す','相手DFに最も近い側の足元へ足裏で止めやすい速度で出す','味方Bが一度後退しながら受けられるようやや後方へ丁寧に出す','受け手の左右どちらでも同じため距離の正確さだけを優先して出す'],'相手DFから遠い側の足（進行方向側の足）へメッセージ性を持って出す','パスの質は「スピード・方向・タイミング・メッセージ性」で構成され、遠い足へ出すことでワンタッチで前を向けます。','pfoot'],
+  [0,'m','【パスの質】試合で「質の高いパス」を構成する重要な要素をすべて選んでください。',['受け手が次のプレーに移りやすい適切なスピード（強さ）','相手のインターセプトを避け味方の進行方向へ送る正確なコース（方向）','受け手がフリーになった瞬間に合わせるタイミングと意図（メッセージ性）','受け手の技術レベルに関わらず常に一定の中速インサイドで蹴ること'],['受け手が次のプレーに移りやすい適切なスピード（強さ）','相手のインターセプトを避け味方の進行方向へ送る正確なコース（方向）','受け手がフリーになった瞬間に合わせるタイミングと意図（メッセージ性）'],'質の高いパスは受け手に「ターンしろ」「落とせ」等の意図を伝え次のプレーを助けます。',null],
+  [0,'s','【パスの質】味方へのパスを原則として「グラウンダー（ゴロ）」で出すべき最も大きな戦術的理由は何ですか？',['受け手がコントロールしやすく、次のパスやシュートへ素早く移れるため','相手DFが足を出してインターセプトする角度を狭められるため','距離が長くなってもボールのスピードが減速しにくいため','受け手の胸や太ももでのトラップ負荷を減らし体力を温存できるため'],'受け手がコントロールしやすく、次のパスやシュートへ素早く移れるため','グラウンダーのパスはバウンド処理が不要なため、受け手のファーストタッチの質とプレー速度を高めます。',null],
+  [0,'s','【パスの質】味方の足元へつける「くさび（縦パス）」を出す際、パスのスピードが遅すぎるとどのようなリスクが高まりますか？',['相手DFにインターセプトされたり、受け手が前を向く前に寄せられる','受け手のファーストタッチが大きくなりライン際へ流れやすくなる','味方全体の押し上げが早まりオフサイドラインに引っかかりやすくなる','受け手がワンタッチで後方へ落とす選択肢しか取れなくなる'],'相手DFにインターセプトされたり、受け手が前を向く前に寄せられる','縦パスはライン間を通すため、相手が反応できない鋭いスピードが不可欠です。',null],
+  [0,'s','【パスの質】味方が背後（スペース）へ走り出した際に出すスルーパスで最も重要な調整はどれですか？',['受け手が減速せずにトップスピードのまま触れるスペースとタイミングへ送り出す','受け手が確実に追いつけるよう足元の少し手前で勢いが弱まる球質で蹴る','受け手が動き出す一歩前に、狙うスペースへあらかじめ置いておく','相手DFの頭上を越える強いバックスピンをかけてGKの手前で止める'],'受け手が減速せずにトップスピードのまま触れるスペースとタイミングへ送り出す','スペースへのパスは受け手の走るスピードを殺さず、かつ相手GKにキャッチされない強さと角度が求められます。',null],
+  [0,'s','【パスの質】味方が相手DFを背負ってポストプレーをしようとしている時、出し手はどの位置にパスを送るべきですか？',['相手DFから遠い側の足元にピタリとつける','相手DFの肩口を越える高さの浮き球で胸元に送る','受け手が半歩下がりながら前を向けるよう1m手前に落とす','受け手の左右どちらでも体の幅でブロックできるため中央へ強く出す'],'相手DFから遠い側の足元にピタリとつける','相手を背負う味方には、相手から遠い足元に正確なグラウンダーをつけることで確実にボールを収められます。',null],
+  [0,'m','【サポートの質】ボール保持者を助ける「質の高いサポート」に求められる要素をすべて選んでください。',['パスコースが通る「角度」の確保','プレッシャーを受けず連携できる適切な「距離」の維持','出し手が顔を上げた瞬間に合わせる「タイミング」','死角の状況を伝える的確な「声（コーチング）」'],['パスコースが通る「角度」の確保','プレッシャーを受けず連携できる適切な「距離」の維持','出し手が顔を上げた瞬間に合わせる「タイミング」','死角の状況を伝える的確な「声（コーチング）」'],'サポートの質は「角度・距離・タイミング」に加えて、周囲の状況を伝える声の連携すべてで成り立ちます。（4つすべて正解）',null],
+  [0,'s','【サポートの質】図のようにボール保持者Aに対して味方B・C・Dがひし形を作る最も重要な理由は何ですか？',['斜め前後と奥行きに複数のパスコースを作り、相手のプレスを回避するため','全員が同じ縦のレーンで連動し、中央への縦パス一本で突破するため','相手DFラインと横一線に並び、一斉に背後へ抜け出すタイミングを揃えるため','近い距離で短いダイレクトパスを連続し、相手のファウルを誘発するため'],'斜め前後と奥行きに複数のパスコースを作り、相手のプレスを回避するため','ダイヤモンドのサポートを作ると、横・斜め・縦のパスコースが同時に生まれ、前進しやすくなります。','diam'],
+  [0,'s','【サポートの質】ボール保持者と自分の間に相手DFが立っている（パスコースが消されている）時、サポート選手はどう動くべきですか？',['相手DFの背中や視線の外（パスラインが通る角度）へ移動して顔を出す','その場で手を挙げて声を出して相手DFの注意を自分へ引きつける','ボール保持者との距離を極限まで詰めて短いワンツーで打開する','相手DFラインの背後まで深く走り込みロングボールを待つ'],'相手DFの背中や視線の外（パスラインが通る角度）へ移動して顔を出す','相手のカバーシャドウから抜け出し、ボール保持者と一直線で結べる角度を作ることがサポートの基本です。',null],
+  [0,'s','【サポートの質】ボール保持者が相手DFに強く寄せられて前を向けない状況で、後方から行うリスク回避のサポートの適切な位置はどこですか？',['ボール保持者の斜め後方に適切な距離を取り、相手FWのプレスが届かない角度で受ける','ボール保持者の真後ろの縦ライン上に下がり、同じ相手DFの視野内で受ける','ボール保持者の真横1m以内に並んで受け、すぐ壁パスで返せる距離を保つ','逆サイドのタッチライン際まで大きく広がり、長いサイドチェンジを待つ'],'ボール保持者の斜め後方に適切な距離を取り、相手FWのプレスが届かない角度で受ける','斜め後ろのサポートにより、安全にボールを預けて逆サイドへ展開する逃げ道を作れます。',null],
+  [0,'s','【サポートの質】図のように「1→2→3」とパスをつなぎ、直接パスを受けられない3人目が前向きに抜け出す連携を何と言いますか？',['3人目の動き（サードマンラン）','アイソレーション（1対1の隔離）','リトリート（自陣への撤退）','マンツーマンマークの受け渡し'],'3人目の動き（サードマンラン）','2人目の落としを介して3人目が前向きに抜け出す動きは、密集した守備ブロックを崩す鍵となります。','third'],
+  [0,'t','【サポートの質】図のようにボール保持者Aの外側を味方Bが駆け上がって追い越す動きをカタカナで何と言いますか？',null,'オーバーラップ','外側を追い越すオーバーラップにより、サイドで数的優位を作りクロスや突破の選択肢を広げます。','orun'],
+  [0,'t','【サポートの質】図のようにボール保持者Aの内側を味方Bが駆け上がって追い越す動きをカタカナで何と言いますか？',null,'インナーラップ','外側の味方を警戒する相手SBの内側を突くインナーラップは中央突破に有効です。','irun'],
+  [0,'o','【攻撃の優先順位】ボールを保持した攻撃側が判断すべき「プレーの優先順位」を最も優先度の高い順に並べ替えてください。',['ゴールへのシュート（得点の機会を直接狙う）','相手DFの背後やライン間への前進（縦パス・ドリブル突破）','幅と深さを使ったサイド展開やボール保持（相手を動かして隙間を作る）','安全なバックパスによる攻撃のやり直し'],null,'攻撃は常に「1.ゴール（シュート）→ 2.前進・突破 → 3.保持・展開 → 4.やり直し」の優先順位で判断します。',null],
+  [0,'s','【攻撃の優先順位】中盤で前向きにボールを受けた選手が最初に確認すべき「最優先の選択肢」はどれですか？',['シュートコースや相手DFラインの背後へ抜け出すFWへのスルーパスがあるか','近くのサイドバックへ横パスを出して安全にポゼッション率を高められるか','自陣のセンターバックへ一度戻してチーム全体の陣形を整え直せるか','相手のプレスを引きつけるためにその場でボールをキープして時間を作れるか'],'シュートコースや相手DFラインの背後へ抜け出すFWへのスルーパスがあるか','常に最もゴールに近づく選択肢を最優先で見ることで、相手守備に脅威を与えられます。',null],
+  [0,'s','【攻撃の優先順位】縦へのパスコースもドリブル突破の隙間も相手ブロックに完全に塞がれている場合、次に選ぶべき有効なプレーはどれですか？',['幅を使って逆サイドへボールを展開し、相手守備を動かして隙間を作る','中央の密集へ強引にドリブルで仕掛け、相手のファウルによるFKを狙う','ミドルレンジから相手の密集めがけて強いシュートを打ちこぼれ球を待つ','ボール保持者が足元でボールを止め、相手が食いついてくるまで待機する'],'幅を使って逆サイドへボールを展開し、相手守備を動かして隙間を作る','前進できない時はボールを保持しながら幅と深さを使って相手を揺さぶり、新たな前進ルートを開きます。',null],
+  [0,'t','【攻撃の原則】相手守備ラインの背後やライン間のスペースへパスやドリブルで進入・突破する攻撃の原則をカタカナで何と言いますか？',null,'ペネトレーション','ペネトレーション（突破・進入）は相手守備組織のラインを越えて決定機を生み出す攻撃の核心原則です。',null],
+  [0,'m','【攻撃の原則】攻撃時にピッチの「幅と深さ」を効果的に取ることで得られる戦術的メリットをすべて選んでください。',['相手守備ブロックの縦と横の距離を広げ、パスコースやドリブルの隙間を生み出せる','ボール保持者に時間と余裕が生まれ、次のプレーを選択しやすくなる','サイドチェンジによって相手スライドの遅れた逆サイドを突ける','守備側のスライド距離が短くなり、中央の守備密度を高めさせることができる'],['相手守備ブロックの縦と横の距離を広げ、パスコースやドリブルの隙間を生み出せる','ボール保持者に時間と余裕が生まれ、次のプレーを選択しやすくなる','サイドチェンジによって相手スライドの遅れた逆サイドを突ける'],'適切な幅と深さは、相手のコンパクトな守備陣形を間延びさせる効果があります。（3つ正解）',null],
+  [0,'o','【守備のチャレンジの優先順位】ボール保持者に対する1対1の守備の優先順位を最も優先度の高い順に並べ替えてください。',['パスカット（インターセプト）やトラップ際のボール奪取を狙う','奪えない場合は相手に前を向かせない（ターンさせない）','前を向かれた場合は飛び込まずに遅らせる（ディレイ）','シュートコースと中央・背後を消してゴールを守る'],null,'守備のチャレンジは「1.奪う → 2.前を向かせない → 3.遅らせる → 4.ゴールを守る」の優先順位で判断します。',null],
+  [0,'s','【守備のチャレンジの優先順位】相手FWが背中を向けて縦パスを受けようとしている瞬間、マークにつくDFが最優先で狙うべき行動はどれですか？',['パスが出る瞬間を見極めて前へ出てインターセプトを狙う','相手から1.5mほど距離を取って立ち、トラップした瞬間に強く体を当てる','まずは背後への浮き球を警戒して2m後ろへ下がり、シュートコースだけを切る','パスが渡る直前にラインを押し上げてオフサイドの反則を誘発する'],'パスが出る瞬間を見極めて前へ出てインターセプトを狙う','相手が前を向く前（パス移動中）が最もボールを奪いやすいチャンスであり、最優先でインターセプトを狙います。',null],
+  [0,'s','【守備のチャレンジの優先順位】インターセプトには間に合わず相手がボールを収めたが、まだ前を向いていない時、DFの次の優先行動は何ですか？',['適切な距離まで素早く寄せて体を当て、相手に前を向かせない（ターンさせない）','相手の足元からボールが離れた瞬間にスライディングタックルで奪いきる','味方のカバーリングが整うまで2m下がってディレイの姿勢を取る','逆サイドへの展開を警戒して横パスのコースだけを塞ぐ立ち位置を取る'],'適切な距離まで素早く寄せて体を当て、相手に前を向かせない（ターンさせない）','奪いきれない時は「前を向かせない」ことで相手の視野を制限し、バックパスを誘発できます。',null],
+  [0,'s','【守備のチャレンジの優先順位】相手ドリブラーがすでに前を向いてスピードに乗って向かってきており、味方のカバーがまだ戻っていない時、DFが取るべき最善の対応はどれですか？',['飛び込んで一発でかわされるのを避け、半身でステップを踏みながら攻撃を遅らせる（ディレイ）','スピードに乗られる前に相手へ一直線に距離を詰め、足を出してボールを奪いに行く','ペナルティエリアのライン上まで一気に後退し、シュートブロックだけに専念する','相手の利き足側へ大きく体を投げ出し、タッチライン際へ追い込む'],'飛び込んで一発でかわされるのを避け、半身でステップを踏みながら攻撃を遅らせる（ディレイ）','数的不利やカバー不在の場面で飛び込むと即失点につながるため、ディレイによって味方が戻る時間を稼ぎます。',null],
+  [0,'s','【守備の原則】図のように守備者D1が相手FWへアプローチした際、斜め後方に位置する守備者D2が担うべき基本役割はどれですか？',['D1が突破された場合にすぐ対応できる距離と角度でカバーリングする','D1と同じ横並びのラインまで上がり、2人で同時に挟み込んで奪いきる','相手FWの背後へのロングボールに備え、ペナルティエリア内まで深く下がる','逆サイドの攻撃参加に備え、タッチライン際へ開いてポジションを取る'],'D1が突破された場合にすぐ対応できる距離と角度でカバーリングする','1人目がチャレンジし、2人目がカバーリングする「チャレンジ＆カバー」が守備の基本原則です。','cov'],
+  [0,'t','【守備の原則】図のように守備者が自分の背後の影を使ってパスコースを消しながら寄せる技術をカタカナで何と言いますか？',null,'カバーシャドウ','カバーシャドウを使うことで、1人の守備者がボール保持者への圧力と後方へのパス遮断を同時に行えます。','shadow'],
+  [0,'t','図のようにピッチを縦に5分割した際、中央レーンと大外レーンの間に位置する重要エリアをカタカナで何と言いますか？',null,'ハーフスペース','ハーフスペースは中央の密集を避けつつ、ゴールに対して斜めの有利な角度を持てるエリアです。','zones'],
+  [0,'s','図のように攻撃側Aが相手陣内で前方へパスを出した瞬間、味方Bは最後尾から2人目の相手DFより相手ゴールライン側にいました。この判定はどれですか？',['オフサイドの反則になる（パスが出た瞬間の位置が基準となるため）','オフサイドにはならない（Bの後ろに相手GKが残っているため）','オフサイドにはならない（Bがボールに触れた瞬間にDFが戻れば良いため）','オフサイドにはならない（パスがグラウンダーであれば反則にならないため）'],'オフサイドの反則になる（パスが出た瞬間の位置が基準となるため）','オフサイドは味方がボールに触れた瞬間に、相手陣内で最後尾から2人目の相手競技者より前にいてプレーに関与した場合に成立します。','offside'],
+  [0,'m','図のプレーの4局面に含まれる「切り替え（トランジション）」に該当するものをすべて選んでください。',['攻撃から守備への切り替え（ネガティブトランジション）','守備から攻撃への切り替え（ポジティブトランジション）','ボールを保持してゴールを目指す攻撃局面','ゴールを守りボールを奪い返す守備局面'],['攻撃から守備への切り替え（ネガティブトランジション）','守備から攻撃への切り替え（ポジティブトランジション）'],'サッカーは「攻撃・守備・攻→守の切り替え・守→攻の切り替え」の4局面が切れ目なく連続します。（2つ正解）','phases'],
+  [0,'t','図のようにボールを失った直後の数秒間に周囲の選手が即座に相手を囲んでボールを奪い返す戦術を「〇〇〇〇プレス」と言いますか？',null,'ゲーゲン','ゲーゲンプレス（即時奪回）は、相手が攻撃陣形を整える前の無防備な瞬間を突いて高い位置で奪い返す戦術です。','cpress'],
+  [0,'s','ゴールキックから直接ボールが相手ゴールに入った場合、競技規則上の判定はどうなりますか？',['得点として認められる','オフサイドの反則となり相手の間接フリーキックになる','ゴールキックのやり直しになる','相手のコーナーキックになる'],'得点として認められる','ゴールキックから直接相手ゴールに入った場合は得点が認められます（オウンゴールは認められず相手CK）。',null],
+  [0,'s','スローインで投げ入れたボールを、他の競技者が触れる前にスロワー自身が再び手で触れた場合の再開方法はどれですか？',['ハンドの反則となり相手チームの直接フリーキック（ペナルティエリア内ならPK）','二度触りの反則となり相手チームの間接フリーキックで再開する','スローインのやり直し（相手チームのスローイン）になる','主審がプレーを止めドロップボールで試合を再開する'],'ハンドの反則となり相手チームの直接フリーキック（ペナルティエリア内ならPK）','スローイン後、他の競技者が触れる前にスロワー自身が足で触れた場合は間接FK、手で触れた場合はハンドの反則となります。',null],
+  [0,'t','DFラインとMFラインの間など、相手のライン間にできたスペースでボールを受けるエリアをカタカナで何と言いますか？',null,'バイタルエリア','相手のMFとDFのライン間（バイタルエリア）で前向きにボールを受けると決定機を生み出せます。',null],
+  [0,'s','サイドから反対サイドへ大きく展開して相手の守備陣形を揺さぶる戦術的狙いは何ですか？',['ボールサイドに密集した相手のスライドが間に合わない逆サイドのスペースを突くため','ロングパスの飛距離を活かして相手DFラインの裏へ直接抜け出すため','相手FWを自陣深くまで引きつけてオフサイドラインを押し上げるため','味方DFの運動量を抑えながら後半終盤まで体力を温存させるため'],'ボールサイドに密集した相手のスライドが間に合わない逆サイドのスペースを突くため','サイドチェンジは、ボール側に寄った相手守備ブロックの逆側（ウィークサイド）に時間と空間を作り出します。',null],
+  [0,'t','前線から相手ボール保持者へ連動して高い位置から圧力をかけボールを奪う戦術をカタカナで何と言いますか？',null,'ハイプレス','ハイプレスにより相手陣内の高い位置でボールを奪い、ショートカウンターへつなげます。',null],
+  [0,'t','守備時に味方同士の縦と横の距離を狭めて中央のスペースを消す陣形状態をカタカナで何と言いますか？',null,'コンパクト','チーム全体がコンパクトな距離感を保つことで、ライン間への縦パスを防ぎ連動したプレスが可能になります。',null],
+  [0,'s','ボールをトラップする際、次のプレーへスムーズに移るために意識すべき「体の向き」の基本はどれですか？',['ボールと進行方向（または相手ゴール）の両方が視野に入る半身の姿勢を作る','パスの出し手に完全に正対し、確実に足元でボールを止める姿勢を作る','相手ゴールに背を向けたまま体の幅で相手をブロックする姿勢を作る','ボールの軌道を最後まで正確に捉えるため視線をボールに固定する'],'ボールと進行方向（または相手ゴール）の両方が視野に入る半身の姿勢を作る','半身を作ることで、視野を広く保ちながらファーストタッチで前向きに運ぶことができます。',null],
+  [0,'s','ペナルティエリア内で守備側が相手の決定的な得点機会をボールにプレーする意図なく手で引っ張って阻止した場合の罰則はどれですか？',['ペナルティキックおよび退場（レッドカード）','ペナルティキックおよび警告（イエローカード）','間接フリーキックおよび退場（レッドカード）','ペナルティキックのみで懲戒罰はなし'],'ペナルティキックおよび退場（レッドカード）','ボールにプレーする意図のない反則で決定的な得点機会を阻止した場合は、ペナルティエリア内でも退場となります。',null],
+  [0,'o','相手が自陣で堅く引いて守るブロックを崩すための効果的な攻撃手順を順に並べ替えてください。',['幅と深さを取って左右にボールを動かし相手守備をスライドさせる','相手のスライドのズレやライン間の隙間を見極める','くさびの縦パスや3人目の動きでライン間へ侵入する','ペナルティエリア内で数的優位やシュートコースを作りフィニッシュする'],null,'左右の揺さぶりで守備陣形を動かし、生まれたギャップに縦パスと3人目の動きを差し込むことが崩しの定石です。',null],
+  [0,'t','守備時に特定の相手選手ではなく担当するエリア（空間）を基準にして連動して守る守備戦術を「〇〇〇ディフェンス」と言いますか？',null,'ゾーン','ゾーンディフェンスではボールの位置に応じて全員がスライドし、危険な中央スペースを常に埋めます。',null],
+  [0,'s','コーナーキックの守備でゴール正面のニア・中央エリアを守る役割の最も重要な狙いは何ですか？',['最も失点確率が高いゴール前の危険エリアに強いヘディング選手を配置し、クロスを確実に跳ね返すため','相手キッカーの助走に圧力をかけて正確なボールを蹴らせないようにするため','キッカーが蹴る瞬間にラインを一斉に押し上げてオフサイドを取るため','GKがペナルティエリア外まで飛び出してハイボールを処理しやすくするため'],'最も失点確率が高いゴール前の危険エリアに強いヘディング選手を配置し、クロスを確実に跳ね返すため','ゴール正面の危険ゾーン（ストーン役）を固めることで、ブロックされてもシュートを打たせない強固な守備ができます。',null],
+  [0,'s','相手DFを引きつけてフリーの味方を作る「ワンツー（壁パス）」が最も有効に機能する状況はどれですか？',['相手DFがボール保持者に対して強く食いついて前に出てきた瞬間','相手DFが一定の距離を保ちながら後ろへ下がってディレイしている時','味方の壁役が相手DFを背負って動けない密集エリアにいる時','自陣ゴール前で相手のハイプレスを受けているビルドアップ開始時'],'相手DFがボール保持者に対して強く食いついて前に出てきた瞬間','相手が寄せに来た背後のスペースへリターンパスをもらうことで、1枚のパスで守備者を置き去りにできます。',null],
+  [0,'t','味方から受けたパスをワンタッチで近くの味方へ優しく落とすポストプレーの技術をカタカナで何と言いますか？',null,'レイオフ','相手を背負った選手が前向きの味方へレイオフをすることで、前向きな攻撃加速が生まれます。',null],
+  [0,'s','自陣でボールを奪った直後（守→攻の切り替え）に最初に確認すべき「カウンター攻撃の判断基準」はどれですか？',['前線の味方が相手DFの背後へ抜け出せるか、前向きに運べるスペースがあるか','近くの味方へ短い横パスを3本つないでプレッシャーを回避できるか','一度自陣のセンターバックやGKへ戻して攻撃陣形を整え直せるか','相手守備が戻る前にタッチライン際へドリブルしてスローインを狙えるか'],'前線の味方が相手DFの背後へ抜け出せるか、前向きに運べるスペースがあるか','相手が攻撃から守備へ切り替わる瞬間の陣形の乱れを突くため、まず前線への縦パスや前進を最優先で狙います。',null],
+  [0,'s','ゴールキーパー（GK）がビルドアップに関わる最大の戦術的メリットは何ですか？',['フィールドプレーヤー10人＋GK1人で相手プレスに対して「11対10の数的優位」を作れること','GKのロングキックによって中盤の攻防を省略し常にFWへ直接つなげること','相手FWはルール上ペナルティエリア内のGKに近づくことができないこと','センターバック2人が高い位置へ張り出しサイドバックの役割を兼ねられること'],'フィールドプレーヤー10人＋GK1人で相手プレスに対して「11対10の数的優位」を作れること','GKをビルドアップの出口として使うことで、相手のハイプレスを剥がしやすくなります。',null],
+  [0,'t','守備時に相手がボールを奪った後、自陣のゴール前まで素早く後退して守備ブロックを再構築する戦術をカタカナで何と言いますか？',null,'リトリート','即時奪回が難しい状況では、素早くリトリートして中央の危険なスペースを消す判断が重要です。',null],
+  [0,'s','サイド攻撃からクロスボールを上げる際、ペナルティエリア内へ飛び込む攻撃側選手が意識すべき入り方の基本はどれですか？',['ニアサイド・ファーサイド・中央の異なるレーンへ時間差と角度をつけて入り込む','最もゴールの確率が高いニアサイドの1点に複数人で同時に飛び込む','クロスが跳ね返されることを想定し全員がペナルティエリア外で待機する','相手GKの正面に立ってハイボールのキャッチングを牽制することに集中する'],'ニアサイド・ファーサイド・中央の異なるレーンへ時間差と角度をつけて入り込む','異なるポイントへ分散して飛び込むことで、相手DFのマークを分散させ高い確率でクロスに合わせられます。',null],
+  [0,'s','サイドで相手ブロックを崩す際、ウイングとサイドバックが連携して相手SBに二択を迫る代表的な動きはどれですか？',['ウイングが幅を取り、サイドバックが内側または外側から追い越して2対1を作る','サイドバックとウイングが同じ縦レーンに並び、短いパス交換で前進する','両サイドの選手が中央のハーフスペースへ絞り、中盤の人数を増やす','ウイングが自陣深くまで下がってボールを受け、ロングボールを蹴り込む'],'ウイングが幅を取り、サイドバックが内側または外側から追い越して2対1を作る','サイドで数的優位（2対1）を作り追い越す動きを入れることで、相手SBに「ボールか人か」の二択を迫れます。',null],
+  [0,'m','オフサイドの反則が「適用されない」再開方法をすべて選んでください。',['ゴールキック','スローイン','コーナーキック','直接フリーキック'],['ゴールキック','スローイン','コーナーキック'],'競技規則第11条により、ゴールキック・スローイン・コーナーキックから直接ボールを受けた場合はオフサイドになりません。（3つ正解）',null],
+  [0,'s','【サポートの質】ボール保持者が相手に囲まれて苦しい時、サポート選手が声で伝えるべき最も実践的な情報はどれですか？',['「ターンできる」「ワンタッチで落として」「右フリー」など次の判断を助ける具体的な情報','「落ち着いて」「しっかりキープして」など精神的な余裕を促す掛け声','「今のは縦に出せた」と直前のプレーの選択肢を振り返るフィードバック','相手マークの選手名やポジションを伝えて警戒を促す声かけ'],'「ターンできる」「ワンタッチで落として」「右フリー」など次の判断を助ける具体的な情報','死角になりやすい周囲の状況を味方の声で補うこともサポートの質の重要な要素です。',null],
+  [0,'s','【パスの質】相手DFの足が伸びてくる狭いコースを通す際、インターセプトを防ぐために有効なパスの工夫はどれですか？',['相手DFの逆モーションを突き、スピードのあるグラウンダーで受け手の遠い足へ通す','相手DFの頭上をふわりと越える山なりのパスで確実に受け手の足元へ落とす','相手DFの足元を狙って強いパスを当て、跳ね返りのこぼれ球を拾う','回転をかけない無回転キックで軌道を不規則にして相手の反応を遅らせる'],'相手DFの逆モーションを突き、スピードのあるグラウンダーで受け手の遠い足へ通す','視線や体の向きで相手DFの重心をずらし、鋭いパススピードで通すことでカットを防ぎます。',null],
+  [0,'t','サイドの1対1に強い選手へボールを預けるため、他の味方が逆サイドへ寄って広大なスペースを作り出す戦術をカタカナで何と言いますか？',null,'アイソレーション','アイソレーションは意図的に片側のスペースを空け、ドリブラーが得意な1対1を仕掛けられる状況を作る戦術です。',null],
+  [0,'s','自陣ペナルティエリア付近での守備において、DFが最も徹底すべき原則は何ですか？',['相手とゴールの間に体を入れ、シュートブロックとマークを厳格に保つ（安易なファウルをしない）','ペナルティエリア内でも積極的にスライディングタックルを仕掛けて奪いきる','シュートコースを消すためGKのすぐ手前にDF全員で横一列に並ぶ','ボール保持者だけに視線を集中させ、クロスが上がる前に足を伸ばす'],'相手とゴールの間に体を入れ、シュートブロックとマークを厳格に保つ（安易なファウルをしない）','ペナルティエリア内でのファウルはPKに直結するため、体を張ったシュートブロックと冷静な対応が求められます。',null],
+  [0,'s','試合終盤に1点リードしている状況で、無理な縦パスでボールを失わずに試合をコントロールするための賢明な攻撃判断はどれですか？',['幅と深さを保ちながら確実なサポート角度を作り、相手のプレスをいなしてボールを保持する','追加点を奪うためにサイドバックも積極的にオーバーラップして人数をかける','自陣でボールを持ったらリスクを避けるためすべて相手陣内へ大きくクリアする','ボール保持者が1人でドリブルキープを続け、ファウルをもらうことに徹する'],'幅と深さを保ちながら確実なサポート角度を作り、相手のプレスをいなしてボールを保持する','ボールを保持している限り相手に得点されることはないため、試合状況に応じた判断が重要です。',null],
+  [0,'o','ゴールキーパー（GK）がシュートをセーブする際の基本的な準備プロセスを順に並べ替えてください。',['ボールの位置に応じてゴール中心とボールを結ぶ線上にポジションを取る','相手キッカーが蹴る直前にステップを止めて基本姿勢を作る','ボールの軌道とスピードを見極めて最短距離で反応・ダイビングする','キャッチまたは弾いた後、次のセカンドボールや攻撃への切り替えに備える'],null,'「ポジショニング → 構え → 反応・実行 → 次の準備」の連続が失点を防ぎます。',null],
+  [0,'s','相手がハイプレスをかけてきた際、ロングボールを前線のターゲットマンへ蹴り込む戦術の主な狙いは何ですか？',['自陣ゴール前でのボールロストのリスクを避け、一気に相手陣内のセカンドボール争いへ持ち込むため','ロングボールがそのまま相手GKの頭上を越えて直接ゴールに入る確率を高めるため','自陣のDFラインをペナルティエリア付近まで下げて守備ブロックを固めるため','前線のFWに1対1のドリブル突破を連続で仕掛けさせてファウルを得るため'],'自陣ゴール前でのボールロストのリスクを避け、一気に相手陣内のセカンドボール争いへ持ち込むため','相手のプレスが厳しい時は、ロングボールとセカンドボール回収を組み合わせるのも有効な戦術です。',null],
+  [0,'t','ロングボールやクリアボールが跳ね返った後の「こぼれ球」を素早く拾うことを「〇〇〇〇ボールの回収」と言いますか？',null,'セカンド','セカンドボールを制するチームは中盤の主導権を握り、連続攻撃やカウンターを防ぐことができます。',null],
+  [0,'s','【サポートの質】味方がサイドライン際でボールを持って前を塞がれている時、中央のボランチが取るべき最も効果的なサポート位置はどこですか？',['斜め後方のパスコースが通る角度に顔を出して受け、逆サイドへ展開できる体の向きを作る','相手ゴール前のペナルティスポット付近まで走り込み、アーリークロスを待つ','味方サイド選手の真横1mに並んでサポートし、短いワンツーで縦突破を図る','自陣のセンターバックと同じラインまで下がり、横並びでロングボールに備える'],'斜め後方のパスコースが通る角度に顔を出して受け、逆サイドへ展開できる体の向きを作る','サイドで詰まった時の斜め後ろのサポートは、中央を経由して逆サイドへ展開する重要な中継点になります。',null],
+  [0,'s','ペナルティキック（PK）のキッカーがボールを蹴る瞬間、キッカーとGK以外の競技者がいなければならない場所はどこですか？',['フィールド内で、ペナルティエリアの外・ペナルティアークの外・ペナルティマークより後方','フィールド内で、ペナルティエリアの外であればペナルティアーク内でもよい','フィールド内で、ペナルティマークより後方であればペナルティエリア内でもよい','自陣側のハーフウェーラインより後方のフィールド内'],'フィールド内で、ペナルティエリアの外・ペナルティアークの外・ペナルティマークより後方','PK時はボールから9.15mの距離を保つため、ペナルティエリアおよびペナルティアークの外側に位置します。',null],
+  [0,'s','【攻撃の優先順位】ペナルティエリア内で自分にシュート角度があるが、すぐ横に完全にフリーで無人のゴールへ流し込める味方がいる場合、最も得点確率が高い選択はどれですか？',['GKとDFを引きつけたうえで、フリーの味方へ確実なラストパスを送る','「シュート最優先」の原則に従い、角度が狭くても自分で強いシュートを打つ','確実に決めるためペナルティエリアの外まで一度ドリブルで戻ってやり直す','相手GKのタイミングを外すため、バックヒールで後ろの味方へ落とす'],'GKとDFを引きつけたうえで、フリーの味方へ確実なラストパスを送る','「シュートが最優先」の原則のうえで、より確実にゴールが決まる決定的なパスを選択できる視野と判断力が重要です。',null],
+
+  /* --- 1: コーチング法 (40問) --- */
+  [1,'t','ミスを責めるのではなく、選手の挑戦や良いプレーを認めて伸ばす前向きな指導スタイルを「〇〇〇〇〇コーチング」と言いますか？',null,'ポジティブ','ポジティブコーチングは選手の自己効力感を高め、失敗を恐れずに挑戦する姿勢を育みます。',null],
+  [1,'s','図のように育成年代の練習で少人数制ゲームを活用する最も本質的な狙いは何ですか？',['1人あたりのボール接触回数と「認知・判断・実行」の機会を増やすため','11人制の戦術フォーメーションにおける各ポジションの立ち位置を固定するため','対人接触を減らして基礎的なパス＆コントロールのフォームを反復するため','試合中の走行距離を抑えて練習終盤まで体力を温存させるため'],'1人あたりのボール接触回数と「認知・判断・実行」の機会を増やすため','人数を減らすことで全員が常にボールとスペースに関わり、判断を伴うプレー経験が飛躍的に増えます。','ssg'],
+  [1,'o','選手がボールを受ける前からプレーを完了するまでの正しいプロセス順に並べ替えてください。',['ボール移動中に首を振って周囲の状況を認知する','認知した情報をもとに最適なプレーを選択・判断する','判断したプレーを正確な技術で実行する','プレー後も次の展開に備えてポジションを修正する'],null,'「認知 → 判断 → 実行 → 次の準備」のサイクルを高速で回すことがサッカーの質の向上につながります。',null],
+  [1,'s','試合中のベンチからの声かけにおいて、育成年代の指導者が心がけるべき最も適切な姿勢はどれですか？',['プレーの選択を操縦せず、選手自身の判断と挑戦を後押しする声かけをする','ミスを防ぐためパスを出す方向やドリブルのタイミングを毎プレー指示する','緊張感を保つため失点直後に戦術的な修正点を大声で細かく指摘する','控え選手には体力を温存させ、ピッチ内の11人への指示だけに集中する'],'プレーの選択を操縦せず、選手自身の判断と挑戦を後押しする声かけをする','指導者がリモコンのように細かく指示し続ける「ジョイスティック・コーチング」は選手の判断力を奪います。',null],
+  [1,'t','練習中にプレーを止めずに流れの中でリアルタイムに短いキーワードで声かけする手法をカタカナで何と言いますか？',null,'シンクロ','シンクロコーチングはプレーのテンポや強度を落とさず、ボール移動中などに短い言葉で気づきを促します。',null],
+  [1,'t','練習中にプレーを一時停止させ、立ち位置や身体の向きを視覚的に整理して伝える手法をカタカナで何と言いますか？',null,'フリーズ','フリーズコーチングは1回30秒以内を目安に簡潔に行い、同じ配置から再開して成功体験へつなげます。',null],
+  [1,'t','相手や味方の動きに応じて状況を判断しながら発揮する技術を「〇〇〇〇スキル」と言いますか？',null,'オープン','サッカーのプレーの多くは相手と味方の状況が常に変化するオープンスキルです。',null],
+  [1,'o','指導者がピッチ上の現象を改善する際の「コーチングの基本プロセス」を正しい順に並べ替えてください。',['ピッチ上で何が起きているか客観的に観察する','なぜその現象が起きたのか根本原因を分析する','具体的な改善ポイント（解決策）を簡潔に提示する','再開後のプレーで改善されたか効果を確認する'],null,'まず現象を客観的に「観察」し、根本原因を「分析」してから具体的な「解決策」を提示し、変化を確認します。',null],
+  [1,'m','選手の考える力を引き出す「質問型コーチング」のポイントとして適切なものをすべて選んでください。',['「パスを受ける前にどこが見えていた？」と選手自身の認知を確認する','答えをすぐ教え込まず選手が自分で気づくためのヒントを投げかける','質問は短く具体的にし、考えた後にすぐプレーで試す機会を与える','質問した直後に指導者が模範解答を詳しく解説して動きを統一する'],['「パスを受ける前にどこが見えていた？」と選手自身の認知を確認する','答えをすぐ教え込まず選手が自分で気づくためのヒントを投げかける','質問は短く具体的にし、考えた後にすぐプレーで試す機会を与える'],'適切な問いかけは選手自身の言語化を促し、試合中に自分で状況を打開する力を育てます。（3つ正解）',null],
+  [1,'o','1回のトレーニングセッションを組み立てる際の基本的な4段階の流れを順に並べ替えてください。',['ウォーミングアップ（心身の準備とボールフィーリング）','トレーニング1（技術・戦術の要素を取り出した練習）','トレーニング2（より試合に近い対人・条件付きゲーム）','ゲーム（まとめの試合形式でテーマの定着を確認）'],null,'導入のウォーミングアップから段階的にリアリティを高め、最後のゲームで実戦定着を図ります。',null],
+  [1,'s','図のようにボールを失った直後に即時奪回を狙う際、練習設定で最も効果的な工夫はどれですか？',['ボール奪取後5秒以内にシュートまたはパス成功でボーナス点を与えるルールにする','ボールを失ったら全員が一度自陣ペナルティエリアまで戻ってから守備を始めるルールにする','コートを通常の2倍の広さに設定してパスコースの選択肢を増やす','ボール保持者のタッチ数を無制限にしてキープ力を高めるルールにする'],'ボール奪取後5秒以内にシュートまたはパス成功でボーナス点を与えるルールにする','ルールや得点設定を工夫することで、選手は言葉で指示されなくても攻守の切り替え速度を高めます。','cpress'],
+  [1,'s','練習中にフリーズコーチング（プレーを止めて指導）を行う際、最も注意すべき点は何ですか？',['説明を30秒以内に簡潔にまとめ、選手がすぐ体を動かして試せるようにする','理解を深めるため選手を集めて3〜5分かけて戦術ボードで詳細を説明する','1回の停止で技術・戦術・メンタルの修正点を5つまとめて伝える','ミスをした選手にその場で正しい動きを3回反復させてから再開する'],'説明を30秒以内に簡潔にまとめ、選手がすぐ体を動かして試せるようにする','長時間プレーを止めると集中力と運動量が低下するため、短く端的に伝えてすぐ再開します。',null],
+  [1,'t','コーンの間をジグザグにドリブルするなど、相手がいない固定環境で反復する技術練習を「〇〇〇〇ドスキル」と言いますか？',null,'クローズ','クローズドスキルでフォームの基礎を身につけつつ、実際の試合では相手を見て判断するオープンスキルへ発展させます。',null],
+  [1,'s','トレーニング計画における「M-T-M（マッチ・トレーニング・マッチ）」方式の最も重要な特徴は何ですか？',['試合で見つかった課題を練習で改善し、再び試合形式で定着と成果を確認すること','基礎技術ドリルを3ヶ月間徹底してから初めて紅白戦を導入すること','年間計画で決めたメニューを試合結果に関わらず計画通りに遂行すること','体力測定の数値結果のみを基準にして翌週のトレーニング強度を決めること'],'試合で見つかった課題を練習で改善し、再び試合形式で定着と成果を確認すること','試合の現象から課題を抽出し（M）、要素を取り出してトレーニングし（T）、ゲームで検証する（M）循環が効果的です。',null],
+  [1,'s','練習中のデモンストレーション（お手本）を見せる際に指導者が意識すべき最も重要なポイントはどれですか？',['全員から見えやすい立ち位置を取り、長い言葉よりも実際の動きで要点を簡潔に示す','細部まで正確に伝えるため10項目ほどの注意点を説明してから見せる','コーチ自身が全力スピードで1回だけ見せて実戦の迫力を体感させる','よくある失敗例を何度も見せてから正しい動きを選手に想像させる'],'全員から見えやすい立ち位置を取り、長い言葉よりも実際の動きで要点を簡潔に示す','視覚的にイメージできる簡潔なデモンストレーションが理解を早めます。',null],
+  [1,'t','トレーニングの人数・コートサイズ・ゴール数・ルール設定などの環境条件を設計することをカタカナで何と言いますか？',null,'オーガナイズ','適切なオーガナイズを組むことで、指導者が多くを語らなくてもテーマとなるプレーが自然と引き出されます。',null],
+  [1,'s','小学生低学年のトレーニング導入において、最も優先すべき要素はどれですか？',['遊びの要素を取り入れ、ボールに触れる楽しさと多様な体の動かし方を体験させること','8人制の試合で勝つためのゾーンディフェンスとポジショニングを徹底すること','基礎体力をつけるためボールを使わないインターバル走を中心に組むこと','得意なポジションを早期に固定して専門的な役割だけを反復させること'],'遊びの要素を取り入れ、ボールに触れる楽しさと多様な体の動かし方を体験させること','低学年期は「楽しい・もっとやりたい」という感情と、ボールフィーリング・コーディネーションの土台づくりが最優先です。',null],
+  [1,'m','トレーニングの難易度を適切に調整するための有効な方法をすべて選んでください。',['コートの広さ（縦幅・横幅）を広げる、または狭める','フリーマン（攻撃側サーバー）を加えて数的優位・数的同数を調整する','タッチ数制限やゴールの数・位置を変更する','練習メニューのテーマやゴール設定を選手の習熟度に合わせて段階化する'],['コートの広さ（縦幅・横幅）を広げる、または狭める','フリーマン（攻撃側サーバー）を加えて数的優位・数的同数を調整する','タッチ数制限やゴールの数・位置を変更する','練習メニューのテーマやゴール設定を選手の習熟度に合わせて段階化する'],'空間・人数・ルール・段階設定の4つの調整軸（STEP原則など）を使うことで最適な挑戦レベルを保てます。（4つすべて正解）',null],
+  [1,'s','練習メニューの「テーマの一貫性」を保つために、指導者が意識すべき最も重要な考え方はどれですか？',['ウォーミングアップから最後のゲームまで、設定した1つのテーマにつながる要素を段階的に積み上げる','1回の練習で「パス・ドリブル・守備・セットプレー」のすべてを均等に練習する','試合形式のゲームでは練習テーマを意識させず自由な発想だけでプレーさせる','選手の飽きを防ぐため毎回のメニューにまったく異なるテーマを設定する'],'ウォーミングアップから最後のゲームまで、設定した1つのテーマにつながる要素を段階的に積み上げる','W-up → Tr1 → Tr2 → Game と1つのテーマで貫くことで、選手の頭と体にプレーの原理が深く定着します。',null],
+  [1,'s','選手のプレーに対してフィードバックを与える際、最も効果的で納得感が高い伝え方はどれですか？',['具体的な場面と行動を挙げて「何が良かったか・どう変えるとさらに良くなるか」を伝える','次のプレーへ気持ちを切り替えさせるため「ドンマイ」「気合だ」と短く声をかける','練習が終わった翌日に全体の反省点としてまとめてメッセージを送る','良いプレーはそのまま流し、修正が必要なミスだけを具体的に指摘する'],'具体的な場面と行動を挙げて「何が良かったか・どう変えるとさらに良くなるか」を伝える','具体的かつタイムリーなフィードバックが、選手の次のアクションを明確にします。',null],
+  [1,'s','ゴールキーパー（GK）の育成において、育成年代の指導者が心がけるべき最も適切なアプローチはどれですか？',['シュートストップだけでなく足元のビルドアップやフィールドプレーも経験させ、全員で役割を共有する','専門性を高めるため小学生低学年から専属GKを1人に固定して練習させる','失点の原因を明確にするため、シュートを決められた際はGKの判断ミスを指摘する','ビルドアップでのリスクを避けるため、GKにはロングキックで遠くへ蹴る指導を徹底する'],'シュートストップだけでなく足元のビルドアップやフィールドプレーも経験させ、全員で役割を共有する','現代サッカーのGKには足元の技術と空間認知も不可欠であり、育成年代では多様な経験が将来の可能性を広げます。',null],
+  [1,'t','練習の負荷・休息・試合スケジュールを長期・中期・短期の周期で計画的に管理する理論をカタカナで何と言いますか？',null,'ピリオダイゼーション','ピリオダイゼーション（期分け）により、試合日に最高のコンディションと戦術理解をピークへ導きます。',null],
+  [1,'t','失敗や逆境から素早く立ち直り、前向きに挑戦し続ける心のしなやかさ（回復力）をカタカナで何と言いますか？',null,'レジリエンス','レジリエンス（心理的回復力）を育むことで、失点やミスの直後でも冷静に次のプレーへ切り替えられます。',null],
+  [1,'t','プレーを成功させるために最も重要となる技術・戦術の核心ポイントをカタカナで「〇〇ファクター」と言いますか？',null,'キー','キーファクターを明確にしておくことで、指導者の観察視点と選手への言葉かけにブレがなくなります。',null],
+  [1,'s','練習のオーガナイズにおいて、待機時間を最小限にする最も効果的な工夫はどれですか？',['グリッドを複数面に分割し、1グループ3〜5人の少人数で同時に回転させる','全員を1列に並ばせて前の選手のプレーをよく観察しながら順番を待たせる','1回のプレーごとに丁寧な解説を入れてから次の選手をスタートさせる','ボールを1個だけ使って全員で密集の中で奪い合う形式にする'],'グリッドを複数面に分割し、1グループ3〜5人の少人数で同時に回転させる','複数の小グリッドを用意することで運動量とボールタッチ数が劇的に増え、集中力も維持できます。',null],
+  [1,'s','選手に改善点を伝える「サンドイッチ法」の基本的な順序はどれですか？',['「良かった点（肯定）」→「改善すべき具体的な点（提案）」→「励ましと期待（肯定）」の順で伝える','「改善すべき点」→「なぜ失敗したかの原因」→「次回のペナルティ」の順で伝える','「改善点」だけを単刀直入に短く伝えてすぐプレーに戻す','肯定的な言葉だけを使い、改善点や課題は選手自身が気づくまで伝えない'],'「良かった点（肯定）」→「改善すべき具体的な点（提案）」→「励ましと期待（肯定）」の順で伝える','まず努力や良い部分を認めることで心理的防衛が解け、改善提案を前向きに受け入れやすくなります。',null],
+  [1,'s','練習中にポゼッショントレーニングを行う際、ただパスを回すだけの練習に陥らないために最も重要な設定はどれですか？',['ターゲットマンへの縦パスやライン突破など、ゴール方向への前進ゴールを設定する','パス精度を高めるため「連続30本パスをつなぐまでシュート禁止」のルールにする','ミスを減らすためコートを広く取り守備側のプレッシャーを弱める','ワンタッチパスのみに制限してボールを止める時間をなくす'],'ターゲットマンへの縦パスやライン突破など、ゴール方向への前進ゴールを設定する','ポゼッション練習にも「前進・突破の方向性」を組み込むことが重要です。',null],
+  [1,'m','試合のハーフタイムにおける指導者の声かけで心がけるべきポイントをすべて選んでください。',['最初の1〜2分は水分補給と呼吸を整える時間を確保する','後半に向けた修正ポイントは多くても2〜3点に絞って簡潔に伝える','前半の良かった点を確認し、自信を持って後半へ送り出す','後半の戦い方を統一するため、前半の細かなミスを全員分振り返る'],['最初の1〜2分は水分補給と呼吸を整える時間を確保する','後半に向けた修正ポイントは多くても2〜3点に絞って簡潔に伝える','前半の良かった点を確認し、自信を持って後半へ送り出す'],'限られたハーフタイムでは身体の回復を優先し、焦点の絞られた前向きな指示が後半のパフォーマンスを変えます。（3つ正解）',null],
+  [1,'t','指導者が答えを一方的に教えるのではなく、対話と質問を通じて選手自身の気づきを引き出す支援手法を「ファシリ〇〇〇〇〇」と言いますか？',null,'テーション','ファシリテーション型の指導は選手の主体性と問題解決能力を育てます。',null],
+  [1,'s','練習で「1対1」の対人メニューを設定する際、攻撃側・守備側双方にとって最も実戦的な開始条件はどれですか？',['パス交換やトラップの動きの中からスタートし、実戦と同じ体の向き・距離感で勝負させる','毎回ボールを完全に静止させた状態から笛の合図で同時にスタートする','攻撃側がゴールに背を向けたまま止まった状態からスタートする','守備側が背中で手を組んだ状態でステップワークのみを使って守る'],'パス交換やトラップの動きの中からスタートし、実戦と同じ体の向き・距離感で勝負させる','試合中の1対1は常にボールと人が動いている状態から始まるため、動きの中で勝負する設定が実戦力を高めます。',null],
+  [1,'s','育成年代の指導者が「勝利至上主義」に陥った場合に生じやすい最も深刻な弊害はどれですか？',['目先の勝利のために早熟な選手だけを固定起用し、ミスを恐れる消極的なプレーが増えること','選手の戦術理解度が高まりすぎて個人技での突破に挑戦しなくなること','ベンチメンバーの応援意識が高まり試合出場への競争心が薄れること','練習時間が短縮されて自主練習の時間が過度に増えること'],'目先の勝利のために早熟な選手だけを固定起用し、ミスを恐れる消極的なプレーが増えること','育成年代では「目先の1勝」よりも「すべての選手の長期的な成長」が優先されます。',null],
+  [1,'t','「はい・いいえ」ではなく「どこが見えていた？」のように選手に考えさせる問いかけを「〇〇〇〇クエスチョン」と言いますか？',null,'オープン','オープンクエスチョンを活用することで、選手自身が状況を言語化し思考を深めることができます。',null],
+  [1,'s','トレーニング中の指導者の立ち位置（ポジショニング）として最も適切なものはどれですか？',['ピッチ全体の選手とボールの動きを広く見渡せ、指示の声が通りやすいグリッドの外側・高めの位置','細かいタッチを指導するためグリッドの中央に入ってボールのすぐ近くで観察する','全体の雰囲気を落ち着かせるためベンチに座ったまま静かに見守る','特定の課題を持つ1人の選手の真後ろについて歩きながら声をかけ続ける'],'ピッチ全体の選手とボールの動きを広く見渡せ、指示の声が通りやすいグリッドの外側・高めの位置','プレーの邪魔にならず全体と個人の両方を観察できる位置取りが、的確な観察と分析を可能にします。',null],
+  [1,'s','練習のメニュー構成において、技術ドリルから対人練習へ移行するタイミングの適切な見極め基準はどれですか？',['基本的なフォームやボールタッチの感覚が掴めた段階で、早めに相手のいる状況へ移行する','全員がミスなく完璧なフォームで100回連続成功するまでドリルを継続する','ウォーミングアップの直後に技術ドリルを省いてすぐ試合形式へ移行する','あらかじめ決めた時間割どおりに達成度に関わらず機械的に次のメニューへ移る'],'基本的なフォームやボールタッチの感覚が掴めた段階で、早めに相手のいる状況へ移行する','基礎確認から判断を伴う対人・ゲームへスムーズにつなげることが重要です。',null],
+  [1,'o','試合後の振り返り（デブリーフィング）を選手と行う際の効果的な進め方を順に並べ替えてください。',['試合の疲労を癒やし水分補給・クールダウンを済ませる','まず選手自身に「良かった点・工夫できた点」を挙げさせる','次のトレーニングで取り組むべき具体的な課題を1〜2点共有する','前向きな意欲を持って次の練習へ向かえる言葉で締めくくる'],null,'試合直後の感情的な叱責を避け、冷却期間と選手自身の振り返りを経て次の練習テーマへとつなげます。',null],
+  [1,'s','左右両足の技術を高める指導において、育成年代のコーチが心がけるべき最も自然なアプローチはどれですか？',['練習メニューの中で両方向を設定し、状況に応じて逆足を使う楽しさと有効性を体験させる','逆足を確実に習得するため一定期間は利き足の使用を禁止して練習させる','まずは武器を作るため利き足だけを徹底的に磨き、逆足は中学生以降に任せる','逆足でパスミスをした場合はその場で反復キックの課題を追加する'],'練習メニューの中で両方向を設定し、状況に応じて逆足を使う楽しさと有効性を体験させる','「相手から遠い足で受ける」といった戦術的必然性の中で両足を使えるように導きます。',null],
+  [1,'m','選手の「認知力（視野の広さと状況把握）」を高めるための練習オーガナイズの工夫をすべて選んでください。',['コーチが後ろで掲げるビブスの色や指の本数を声に出させてからパスを受けさせる','コートの四方に複数のミニゴールを配置し、空いているゴールを見極めて攻めさせる','フリーマンをコート内外に配置し、常に味方の位置変化を確認させる','相手の動きを予測できるよう、常にボールの軌道だけを見てトラップの正確性を高める'],['コーチが後ろで掲げるビブスの色や指の本数を声に出させてからパスを受けさせる','コートの四方に複数のミニゴールを配置し、空いているゴールを見極めて攻めさせる','フリーマンをコート内外に配置し、常に味方の位置変化を確認させる'],'ボール以外の視覚情報に気づかせるルール設定により、自然と首を振る習慣が身につきます。（3つ正解）',null],
+  [1,'t','試合で起こる特定の場面を切り出して反復する実践練習をカタカナで「〇〇〇〇〇〇〇〇練習」と言いますか？',null,'シチュエーション','シチュエーション練習では、試合の特定局面の配置とリアリティを再現して解決策を反復習得します。',null],
+  [1,'s','練習中に選手が新しいフェイントや難しいスルーパスに挑戦して失敗した時、指導者の最も適切な反応はどれですか？',['「その狙いとチャレンジは素晴らしい！次はパススピードを少し変えてみよう」と意図を称賛する','「まずは確実な横パスでつないでからチャンスをうかがおう」と安全策を促す','練習のテンポを保つため失敗したプレーには触れず次の選手をすぐスタートさせる','「なぜ今のパスが通らなかったのか」と全員の前で立ち止まって原因を問いただす'],'「その狙いとチャレンジは素晴らしい！次はパススピードを少し変えてみよう」と意図を称賛する','挑戦する姿勢を称えたうえで技術的な調整ポイントを伝えることで、選手は臆することなく成長できます。',null],
+  [1,'s','指導者が自身のコーチングを客観的に改善し続けるために最も有効な自己評価の方法はどれですか？',['練習時間のうち「選手が実際に動いている時間」と「コーチが話している時間」の比率を振り返る','練習中に自分がどれだけ熱意を持って大きな声で指示を出せたかを振り返る','週末の練習試合でどれだけ多くの得点を奪えたかを基準に指導を評価する','他の指導者の意見に左右されず、自分の指導スタイルを一貫して貫く'],'練習時間のうち「選手が実際に動いている時間」と「コーチが話している時間」の比率を振り返る','コーチの説明時間を短くし、選手のアクティブタイムを最大化することが良質な指導の証です。',null],
+
+  /* --- 2: 子どもの発育・発達 (40問) --- */
+  [2,'t','9〜12歳頃の小学生年代は神経系の発達がピークを迎え、新しい技術を最も習得しやすい時期を「〇〇〇〇〇エイジ」と言いますか？',null,'ゴールデン','ゴールデンエイジは一生に一度だけの「即座の習得」が可能な黄金期であり、多様な動きと技術の経験が財産になります。',null],
+  [2,'t','身長が急に伸びる成長期に太ももの筋肉に引っ張られて膝のお皿の下が痛くなる代表的な成長痛を「〇〇〇〇〇病」と言いますか？',null,'オスグッド','オスグッド病は骨の急成長に筋肉の柔軟性が追いつかず発生します。太もも前のストレッチと負荷調整が重要です。',null],
+  [2,'t','成長期に走ったり跳んだりするとかかとの後ろ側が痛くなる代表的な骨端症を「〇〇〇〇病」と言いますか？',null,'シーバー','シーバー病はふくらはぎの柔軟性低下と着地衝撃が原因となります。痛みがある時は無理をせず休養します。',null],
+  [2,'t','成長期に急に背が伸びたことで一時的にバランス感覚や動きがぎこちなくなる現象をカタカナで何と言いますか？',null,'クラムジー','クラムジーは急激な骨格成長に神経系の感覚が適応するまでの一時的な現象であり、焦らず見守ることが大切です。',null],
+  [2,'s','激しい練習や試合の後、疲労回復と体づくりのために最も理想的な補食の摂り方はどれですか？',['運動後30〜45分以内に、おにぎり等の「糖質」と乳製品・肉・魚等の「タンパク質」を一緒に摂る','胃腸への負担を避けるため運動後2時間ほど空けてから夕食でまとめて栄養を摂る','体脂肪の増加を防ぐため糖質は控えめにし、プロテインなどのタンパク質のみを摂る','まずは水分とミネラルだけを補給し、固形物は入浴を済ませてからゆっくり摂る'],'運動後30〜45分以内に、おにぎり等の「糖質」と乳製品・肉・魚等の「タンパク質」を一緒に摂る','運動直後は筋肉への栄養吸収率が高いため、エネルギー源の糖質と修復材料のタンパク質をセットで補給します。',null],
+  [2,'s','図の発育発達曲線において、小学生年代（6〜12歳頃）に急激に発達し成人の約90〜100%に達する「神経系」を表す曲線はどれですか？',['Bの曲線','Aの曲線','Cの曲線','Dの曲線'],'Bの曲線','Aはリンパ型、Bは神経型（小学生年代でほぼ完成）、Cは一般型、Dは生殖型を示しています。','scam'],
+  [2,'s','図のように成長期に身長が1年間で最も急激に伸びる時期（PHV）の前後における指導上の配慮として最も適切なものはどれですか？',['毎月の身長測定で伸び率を把握し、急伸期はジャンプやダッシュの反復負荷を調整する','骨格が伸びるチャンスに合わせて高負荷の筋力トレーニングを積極的に導入する','練習時間を確保するためストレッチやウォーミングアップを短縮して技術を磨く','チーム内の競争を促すため全選手に同一の走行距離とフィジカルメニューを課す'],'毎月の身長測定で伸び率を把握し、急伸期はジャンプやダッシュの反復負荷を調整する','身長の急伸期前後1年間は骨端線への負担が大きく怪我のリスクが高まるため、毎月の身長記録と負荷管理が有効です。','phv'],
+  [2,'t','学年だけでなく身長の伸び率や生物学的成熟度が近い選手同士でグループ分けして練習・試合を行う手法をカタカナで何と言いますか？',null,'バイオバンディング','バイオバンディングは早熟選手に技術・判断の挑戦を促し、晩熟選手に対等な体格でのびのびプレーする機会を与えます。',null],
+  [2,'m','子どもの「内発的動機づけ（自分からやりたい気持ち）」を育む関わり方として適切なものをすべて選んでください。',['結果だけでなく工夫したプロセスや努力の過程を具体的に認める','練習メニューや目標設定の一部を選手自身に選択・決定させる','仲間と比較して優劣をつけるのではなく過去の自分からの成長に目を向けさせる','目標達成時のご褒美や罰則を明確にして毎回の練習への緊張感を高める'],['結果だけでなく工夫したプロセスや努力の過程を具体的に認める','練習メニューや目標設定の一部を選手自身に選択・決定させる','仲間と比較して優劣をつけるのではなく過去の自分からの成長に目を向けさせる'],'自律性・有能感・関係性を満たす関わりが、子ども自身の主体的な意欲を育てます。（3つ正解）',null],
+  [2,'s','同一学年内で生まれ月による体格・体力差が生じる現象（相対的年齢効果）に対して、指導者が取るべき評価の姿勢はどれですか？',['現時点の体格やスピードだけで将来の素質を判断せず、長期的な視点で育成・評価する','早生まれの選手はフィジカル練習の量を増やして体格差を早期に埋めるよう促す','大会での勝率を安定させるため成熟の早い選手を中心に公式戦メンバーを組む','遅生まれの選手は怪我を防ぐため公式戦の出場を控え基礎練習に専念させる'],'現時点の体格やスピードだけで将来の素質を判断せず、長期的な視点で育成・評価する','育成年代では誕生月の違いが最大1年近い成熟差を生むため、目先の体格優位だけで選抜しない視点が重要です。',null],
+  [2,'s','小学生年代における筋力トレーニングの考え方として、発育発達の観点から最も適切なものはどれですか？',['重いバーベル等の高負荷ウエイトは避け、鬼ごっこや自重を使った多様な動きで体幹やバランスを養う','中学生以降に備えて低学年からバーベルを使った高負荷ウエイトを導入する','持久力を高めるために毎日10km以上の長距離ランニングを反復する','小学生は関節が柔らかいため運動前のウォーミングアップを簡略化してよい'],'重いバーベル等の高負荷ウエイトは避け、鬼ごっこや自重を使った多様な動きで体幹やバランスを養う','骨格や腱が発達途上の小学生年代は、自重遊びやコーディネーション運動で神経系と身体操作性を高めるのが最適です。',null],
+  [2,'s','練習前のウォーミングアップと練習後のクールダウンにおけるストレッチの使い分けとして最も適切なものはどれですか？',['練習前は体を動かしながら行う動的ストレッチ、練習後はゆっくり筋肉を伸ばす静的ストレッチを行う','練習前は静的ストレッチで筋肉を十分に伸ばし、練習後は動的ストレッチで血流を促す','練習前も練習後も反動をつけたバリスティックストレッチを中心に実施する','小学生年代は柔軟性が高いため練習前後のストレッチはどちらも短時間で済ませる'],'練習前は体を動かしながら行う動的ストレッチ、練習後はゆっくり筋肉を伸ばす静的ストレッチを行う','運動前は動的ストレッチで筋温と可動域を高め、運動後は静的ストレッチで筋肉の緊張をほぐします。',null],
+  [2,'t','5〜8歳頃の神経系が急速に発達し始める時期で、さまざまな遊びや動きを経験させることが大切な時期を「〇〇〇〇〇〇〇〇エイジ」と言いますか？',null,'プレゴールデン','プレゴールデンエイジ（5〜8歳頃）に鬼ごっこやボール遊びなど多様な動きを経験することが飛躍の土台になります。',null],
+  [2,'t','リズム感・バランス能力・連結能力など、脳と神経が筋肉を思い通りに操る7つの運動調整力を「〇〇〇〇〇〇〇〇能力」と言いますか？',null,'コーディネーション','コーディネーション能力（定位・変換・連結・反応・識別・リズム・バランス）は神経系が発達する育成年代に大きく伸びます。',null],
+  [2,'s','成長期の子どもにおける「睡眠」とスポーツパフォーマンス・怪我予防の関係として最も適切なものはどれですか？',['深い睡眠中に分泌される成長ホルモンが骨や筋肉の修復を促すため、十分な睡眠時間の確保が不可欠である','睡眠時間よりも朝晩の自主練習量を増やすほうが技術習得と体力向上に直結する','就寝直前まで動画で試合分析を行っても深い睡眠の質には影響しない','小学生は毎日6時間程度の睡眠があれば日中の練習疲労は十分に回復する'],'深い睡眠中に分泌される成長ホルモンが骨や筋肉の修復を促すため、十分な睡眠時間の確保が不可欠である','小学生は9〜11時間、中高生は8〜10時間程度の睡眠が推奨され、疲労回復・記憶定着・成長に直結します。',null],
+  [2,'t','小学生年代などで特定の1競技だけでなく複数のスポーツを経験し多様な運動能力を育てる考え方をカタカナで何と言いますか？',null,'マルチスポーツ','マルチスポーツの経験は使いすぎ障害やバーンアウトを防ぎ、長期的な競技力向上につながります。',null],
+  [2,'t','休養や栄養補給が追いつかないまま過度な練習が続き、慢性的な疲労や意欲低下に陥る状態を「〇〇〇〇〇〇〇〇シンドローム」と言いますか？',null,'オーバートレーニング','オーバートレーニング症候群を防ぐには、練習の質と休養・睡眠のバランスを計画的に管理することが不可欠です。',null],
+  [2,'s','13〜15歳頃（中学生年代）の身体発達の特徴と指導の重点として最も適切なものはどれですか？',['骨格と筋力が急成長するため、すでに習得した技術を高いスピードと強いフィジカル圧力の中で発揮する練習を行う','神経系が発達し始める時期であるため、対人圧力を避けて基礎フォームの反復に専念する','骨の成長が完全に完了しているため、成人と同じ高重量ウエイトを毎日課す','呼吸循環器系が一時的に低下する時期であるため、持久系トレーニングをすべて中止する'],'骨格と筋力が急成長するため、すでに習得した技術を高いスピードと強いフィジカル圧力の中で発揮する練習を行う','思春期以降は筋骨格と心肺機能が飛躍的に発達するため、実戦のスピード下での判断と技術発揮が鍵になります。',null],
+  [2,'s','試合当日の朝食や試合前の食事の摂り方として、最も適切なものはどれですか？',['試合開始の3〜4時間前までに、ご飯やパン・うどん等の糖質を中心とした消化の良い食事を済ませる','スタミナを長持ちさせるため試合1時間前に揚げ物や脂身の多い肉をしっかり食べる','胃腸の働きを軽く保つため試合当日は朝食を抜きスポーツドリンクのみで臨む','血糖値を急激に高めるため試合開始15分前に炭酸飲料と洋菓子を大量に摂る'],'試合開始の3〜4時間前までに、ご飯やパン・うどん等の糖質を中心とした消化の良い食事を済ませる','消化時間を考慮し、3〜4時間前に糖質中心の食事を摂り、1〜2時間前はバナナやゼリー飲料などで調整します。',null],
+  [2,'m','成長期に発生しやすい「使いすぎ（オーバーユース）障害」の予防策として適切なものをすべて選んでください。',['週に1〜2日以上の完全休養日を設ける','痛みや違和感を我慢させず、早期に申告できる雰囲気をチーム内に作る','練習前後のストレッチと股関節・足首の柔軟性チェックを習慣化する','成長期の骨端線への負担を考慮し、ジャンプや急停止の反復回数を管理する'],['週に1〜2日以上の完全休養日を設ける','痛みや違和感を我慢させず、早期に申告できる雰囲気をチーム内に作る','練習前後のストレッチと股関節・足首の柔軟性チェックを習慣化する','成長期の骨端線への負担を考慮し、ジャンプや急停止の反復回数を管理する'],'休養日の確保・早期申告・柔軟性ケア・反復負荷管理の4つを組み合わせることが成長期障害の予防に不可欠です。（4つすべて正解）',null],
+  [2,'o','長期的な選手育成モデル（LTAD）の考え方に基づく、年代別の適切な育成ステップを低年齢から順に並べ替えてください。',['体を動かす楽しさと多様な遊びを身につける段階（幼児〜低学年）','基本的なサッカー技術と動きの習得を学ぶ段階（中学年〜高学年）','急成長期に合わせて体の変化に配慮しながらトレーニングする段階（中学生）','実戦での勝利と専門的なパフォーマンスを追求する段階（高校生以上）'],null,'発育発達の段階に合わせて段階的に負荷と専門性を高めることが、怪我を防ぎ能力を最大限に伸ばします。',null],
+  [2,'s','子どもの骨の成長に欠かせない「カルシウム」の吸収を助ける栄養素として、一緒に摂取すると効果的なものはどれですか？',['ビタミンD（魚類・きのこ類など）','カフェイン（コーヒー・緑茶など）','不飽和脂肪酸（オリーブオイルなど）','ビタミンE（ナッツ類など）'],'ビタミンD（魚類・きのこ類など）','カルシウムはビタミンDや適度な日光浴・運動刺激と組み合わせることで強い骨づくりに役立ちます。',null],
+  [2,'s','成長期の女子選手のコンディショニング管理において、指導者が把握しておくべき重要な健康課題は何ですか？',['エネルギー不足による無月経・骨密度低下・疲労骨折のリスク（女性アスリートの三主徴）','筋肉がつきすぎると柔軟性が失われるためタンパク質摂取を控えめにすること','貧血は長距離選手に特有の症状であるためサッカーでは意識しなくてよいこと','体重を軽く保つために試合前日の夕食の炭水化物を大幅に減らすこと'],'エネルギー不足による無月経・骨密度低下・疲労骨折のリスク（女性アスリートの三主徴）','利用可能エネルギー不足は月経異常や疲労骨折につながるため、食事量と体調の丁寧な見守りが重要です。',null],
+  [2,'s','コーディネーション7能力のうち、「自分・ボール・相手・ゴールの位置関係を空間的に正確に把握する力」を何と言いますか？',['定位能力','リズム能力','識別能力','反応能力'],'定位能力','定位能力は動くボールの落下地点の予測や、周囲の選手との距離感を正確に掴む能力です。',null],
+  [2,'s','コーディネーション7能力のうち、「状況の変化に合わせて動きを素早く切り替える力」を何と言いますか？',['変換能力','連結能力','バランス能力','識別能力'],'変換能力','変換能力は相手の動きを見てドリブルの方向を変えたり、予測と違うバウンドに対応したりする力を支えます。',null],
+  [2,'s','コーディネーション7能力のうち、「手足や体幹などの関節・筋肉をタイミング良く同調させて滑らかに動かす力」を何と言いますか？',['連結能力','反応能力','リズム能力','定位能力'],'連結能力','キック動作やヘディングの跳躍など、全身の力を効率よくボールに伝えるために連結能力が重要です。',null],
+  [2,'s','コーディネーション7能力のうち、「ボールなどの用具を手足で繊細に操作する力（ボールタッチ感覚）」を何と言いますか？',['識別能力','反応能力','バランス能力','変換能力'],'識別能力','識別能力は足先やインステップでボールの回転や強さを繊細にコントロールする基礎となります。',null],
+  [2,'t','9〜12歳頃に神経系の発達がピークを迎えた後、13歳以降の思春期に心肺機能と筋骨格が大きく伸びる時期を「ポスト〇〇〇〇〇エイジ」と言いますか？',null,'ゴールデン','ゴールデンエイジで神経系を磨き、続くポストゴールデンエイジで心肺・筋力・戦術の強度を高めていきます。',null],
+  [2,'s','小学生年代における持久力トレーニングの考え方として、最も適切なものはどれですか？',['単調な長距離走ではなく、ボールを使ったスモールサイドゲームや鬼ごっこなど楽しく心拍数が上がるメニューで行う','基礎持久力を高めるため週3回の10kmロード走を練習メニューに組み込む','心肺機能は小学生のうちにすでに完成するため持久系メニューは不要である','精神力と持久力を同時に鍛えるため給水間隔を長めに設定して走り込む'],'単調な長距離走ではなく、ボールを使ったスモールサイドゲームや鬼ごっこなど楽しく心拍数が上がるメニューで行う','ボールを用いたゲーム形式は、技術・判断を伴いながら自然と有酸素・無酸素性持久力を高めることができます。',null],
+  [2,'t','練習や試合のやりすぎによって心身が燃え尽き、競技への意欲を完全に失ってしまう状態を「〇〇〇アウト」と言いますか？',null,'バーン','バーンアウトを防ぐには、勝利への過度なプレッシャーを避け、適度な休養と楽しさを保つことが大切です。',null],
+  [2,'s','成長期の子どもに多い「スポーツ貧血」の予防に役立つ食事の工夫として最も適切なものはどれですか？',['赤身肉・レバー・魚・小松菜などの鉄分に加え、吸収を高めるビタミンCやタンパク質を一緒に摂る','体を軽くしてスピードを高めるため、食事量を減らして体重管理を徹底する','鉄分の吸収を助けるため、食事中や直後に濃い緑茶やコーヒーを一緒に飲む','鉄分は成人になってから必要になる栄養素のため成長期は意識しなくてよい'],'赤身肉・レバー・魚・小松菜などの鉄分に加え、吸収を高めるビタミンCやタンパク質を一緒に摂る','成長期は血液量の増加と発汗・足裏の衝撃による溶血で鉄分が不足しやすいため、バランスの良い食事が欠かせません。',null],
+  [2,'m','小学生低学年（U-7〜U-8）の心理的特徴と指導上の配慮として適切なものをすべて選んでください。',['集中力の持続時間が短いため、1つのメニューを10〜15分程度でテンポよく切り替える','ルールが複雑すぎると混乱するため、シンプルで分かりやすいルールにする','一人ひとりがボールに触れる時間を確保し、「できた！」という成功体験を多く作る','試合の全体像を理解させるため練習前に20分間の戦術講義を行う'],['集中力の持続時間が短いため、1つのメニューを10〜15分程度でテンポよく切り替える','ルールが複雑すぎると混乱するため、シンプルで分かりやすいルールにする','一人ひとりがボールに触れる時間を確保し、「できた！」という成功体験を多く作る'],'発達段階に合った時間配分とシンプルなルール設定が、子どもたちの目を輝かせます。（3つ正解）',null],
+  [2,'s','発育発達における「早熟タイプ」と「晩熟タイプ」の選手に対する指導者の最も適切な接し方はどれですか？',['早熟選手にはフィジカルに頼りすぎない技術・判断の課題を促し、晩熟選手には焦らず成長を待つ励ましを続ける','早熟選手は即戦力として上級生カテゴリーへ昇格させ、戦術理解に専念させる','晩熟選手は怪我のリスクが高いため、体格が追いつくまで公式戦出場を控える','同じ学年であれば発育差を考慮せず、一律の体力基準でポジションを選考する'],'早熟選手にはフィジカルに頼りすぎない技術・判断の課題を促し、晩熟選手には焦らず成長を待つ励ましを続ける','思春期の成熟時期には最大3〜4年の個人差があるため、それぞれの成長曲線に寄り添った長期育成が不可欠です。',null],
+  [2,'t','子どものやる気を引き出す3つの心理的欲求「自律性・有能感・〇〇〇（仲間や指導者とのつながり）」の最後の漢字3文字は何ですか？',null,'関係性','自己決定理論における「自律性・有能感・関係性」の3つが満たされると、子どもの内発的動機づけが大きく高まります。',null],
+  [2,'s','成長期の子どもが足首の捻挫を繰り返しやすい背景として、身体発達面で最も関連が深い要因はどれですか？',['急激な身長の伸びによる重心位置の変化と、足首・股関節周りの柔軟性・バランス能力の一時的低下','骨の成長に伴い足首の靭帯が成人よりも硬く強くなりすぎていること','靴ひもを少し緩めに結んで足首の可動域を広げる習慣があること','体重が軽いため着地時の衝撃が少なく、受身の意識が育ちにくいこと'],'急激な身長の伸びによる重心位置の変化と、足首・股関節周りの柔軟性・バランス能力の一時的低下','片足立ちバランスや着地動作のトレーニングを取り入れることで、足関節捻挫の再発を大きく減らせます。',null],
+  [2,'s','スキャモンの発育発達曲線において、胸腺や扁桃などの「リンパ型」が最も高いピークを迎える時期はいつ頃ですか？',['11〜12歳頃（小学生高学年〜中学生初期）','生後6ヶ月〜1歳頃','18〜20歳頃','30〜35歳頃'],'11〜12歳頃（小学生高学年〜中学生初期）','リンパ型は免疫機能に関わり12歳頃に成人の約2倍まで発達した後、成人値へと落ち着いていきます。',null],
+  [2,'s','試合の合間（1日に2試合以上ある大会など）の補食として、消化に負担をかけず素早くエネルギーになる食品の組み合わせはどれですか？',['バナナ・エネルギーゼリー・カステラ・小さめのおにぎり','唐揚げ弁当・ラーメン・フライドポテト','生クリーム入りの菓子パンと炭酸ジュース','消化エネルギーを温存するため試合の合間は水分と塩分のみにする'],'バナナ・エネルギーゼリー・カステラ・小さめのおにぎり','試合間隔が短い時は、脂質が少なく消化吸収の早い糖質中心の補食を少量ずつ摂取します。',null],
+  [2,'o','成長期の選手が怪我なくパフォーマンスを高めるための1日の理想的なコンディショニングサイクルを順に並べ替えてください。',['起床後の体温・体調確認と栄養バランスの取れた朝食摂取','練習・試合前の動的ストレッチと段階的なウォーミングアップ','練習・試合後の30分以内の補食摂取と静的ストレッチ','入浴による血行促進と成長ホルモン分泌を促す十分な睡眠'],null,'「栄養・運動・休養（睡眠）」の3本柱を整えることが、成長期の身体づくりと怪我予防の基本です。',null],
+  [2,'s','小学生年代で「体幹トレーニング」を取り入れる際、最も効果的で安全性の高い方法はどれですか？',['手押し車・動物歩き・バランス遊び・コンタクトを伴うボールキープなど遊びや動きの中で体幹を使う','姿勢を固定するため毎日腹筋と背筋を各300回ずつ反復するメニューを組む','呼吸を止めて限界まで静的プランクを3分間維持するトレーニングを行う','骨格が未熟な小学生年代では体幹トレーニング自体を行わない'],'手押し車・動物歩き・バランス遊び・コンタクトを伴うボールキープなど遊びや動きの中で体幹を使う','動きの中で自然に体幹を安定させる練習は、サッカーの接触プレーやキックの安定に直結します。',null],
+  [2,'t','成長期の子どもが「自分の体は自分で守る」ために日々の体調や疲労度を管理する習慣を「セルフ〇〇〇〇〇〇」と言いますか？',null,'コンディショニング','セルフコンディショニングの習慣を身につけることで、怪我の予兆に早く気づき自律した選手へと成長します。',null],
+
+  /* --- 3: 安全管理 (40問) --- */
+  [3,'t','捻挫や打撲などの怪我をした直後に行う応急処置「安静・冷却・圧迫・挙上」の英語頭文字4文字を半角英大文字で入力してください。',null,'RICE','Rest（安静）・Ice（冷却）・Compression（圧迫）・Elevation（挙上）の処置を早期に行うことで腫れを抑えます。',null],
+  [3,'t','胸の真ん中にボールや肘が強く当たった衝撃で突然心停止に陥る小中学生に多い現象を漢字4文字で何と言いますか？',null,'心臓震盪','心臓震盪は心臓に持病がなくても衝撃のタイミングで発生します。倒れたら直ちに119番通報・胸骨圧迫・AEDを使用します。',null],
+  [3,'s','暑い環境下での練習中に選手が「めまい・立ちくらみ・大量の発汗・筋肉のけいれん」を訴えた場合、最初に行うべき対応はどれですか？',['直ちに運動を中止して涼しい日陰へ運び、衣服を緩めて体を冷やしながら水分・塩分を補給する','日陰で10分ほど座らせて様子を見、症状が落ち着いたら軽いメニューから復帰させる','体温を下げるため冷たい真水だけを大量に飲ませて汗をかき続けさせる','まずは筋肉のけいれんを伸ばすストレッチを行ってから日陰へ移動させる'],'直ちに運動を中止して涼しい日陰へ運び、衣服を緩めて体を冷やしながら水分・塩分を補給する','熱中症の初期サインを見逃さず、直ちに運動中止・涼しい場所への移動・冷却・塩分水分補給を行うことが重要です。',null],
+  [3,'s','接触プレーで頭部を打った選手が「意識ははっきりしているが、少しふらつきや頭痛がある」と訴えた場合の正しい対応はどれですか？',['脳震盪の疑いがあるため直ちにプレーを中止させ、その日の練習・試合には復帰させない','意識があり会話もできるため、ベンチで15分休ませて症状が消えれば試合に戻す','冷たいタオルで頭部を冷やしながら本人の出場意欲を確認して復帰を判断する','ヘディングや競り合いを禁止したうえで、足元のプレーのみで出場を続けさせる'],'脳震盪の疑いがあるため直ちにプレーを中止させ、その日の練習・試合には復帰させない','脳震盪は意識消失がなくても疑いがある時点で即座にプレーを中止し、当日は絶対に競技復帰させません。',null],
+  [3,'s','図のように雷鳴が聞こえたり稲光が見えたりした際、安全基準に従って退避すべき最も適切な場所はどれですか？',['鉄筋コンクリートの建物内または窓を閉めた車内','雨や風をしのげる背の高い大きな木の下','金属フレームのあるベンチ付近や布製の本部テントの中','空が明るければピッチの中央付近で姿勢を低くして待機する'],'鉄筋コンクリートの建物内または窓を閉めた車内','大木の下やテントは極めて危険です。光から音まで30秒以内なら建物や車内へ退避し、最後の雷鳴から30分以上待機します。','bolt'],
+  [3,'t','暑さ指数（WBGT）28℃以上などの環境下で日陰での休息や氷嚢による冷却を目的として行う約3分間の中断措置をカタカナで何と言いますか？',null,'クーリングブレイク','クーリングブレイクは深部体温を下げる積極的な身体冷却が目的です。',null],
+  [3,'t','梅雨明けや急な気温上昇期に1〜2週間かけて運動強度を抑えながら体を暑さに慣らす取り組みを漢字4文字で何と言いますか？',null,'暑熱順化','体が暑さに順応するには約7〜14日かかるため、急に気温が上がった初日は運動強度を下げて熱中症を防ぎます。',null],
+  [3,'t','脳震盪を受傷した選手が症状消失後、1段階につき最低24時間以上かけて6ステップで安全に試合へ戻る段階的競技復帰の略称（半角英大文字4文字）は何ですか？',null,'GRTP','GRTP（段階的競技復帰プログラム）では最短でも約1週間かけて1日1段階ずつ負荷を上げます。',null],
+  [3,'s','図の暑さ指数（WBGT）基準において、最上位レベル（原則として屋外運動中止）となる数値はどれですか？',['31℃以上','28℃以上','25℃以上','21℃以上'],'31℃以上','WBGT31℃以上では皮膚からの熱放散が困難になり、生命に関わる熱中症リスクが高まるため原則運動中止です。','wbgt'],
+  [3,'m','育成年代（特に小学生年代）のヘディング練習における安全配慮として適切なものをすべて選んでください。',['脳と首の筋力が発達途上であるため反復回数や練習頻度に上限を設ける','恐怖心や痛みを与えないよう軽量球や柔らかいボールから段階的に導入する','まずは首の筋力強化や正しいフォーム（おでこで捉える姿勢）の習得から始める','実戦の衝撃に慣れるため大人と同じ5号球で連続ヘディングを反復する'],['脳と首の筋力が発達途上であるため反復回数や練習頻度に上限を設ける','恐怖心や痛みを与えないよう軽量球や柔らかいボールから段階的に導入する','まずは首の筋力強化や正しいフォーム（おでこで捉える姿勢）の習得から始める'],'発達段階に応じた回数制限・ボール選択・正しいフォーム習得が頭部への負担を防ぎます。（3つ正解）',null],
+  [3,'o','グラウンドで選手が突然倒れ反応がない場合の一次救命処置（BLS）の基本手順を正しい順序に並べ替えてください。',['周囲の安全確認と肩を叩きながらの反応確認','119番通報とAEDの手配を周囲の人に明確に依頼する','普段どおりの呼吸の確認（10秒以内）','ただちに胸骨圧迫を開始しAED到着次第装着する'],null,'「安全・反応確認 → 通報・AED依頼 → 呼吸確認 → 胸骨圧迫とAED」の迅速な連携が救命率を高めます。',null],
+  [3,'s','可動式のサッカーゴールをグラウンドに設置する際、転倒事故を防ぐために必ず行うべき安全対策はどれですか？',['専用の杭（ペグ）や規定の重り（ウエイト）で確実に固定し、フレームにぶら下がらないよう指導する','練習中の移動をスムーズにするため重りは外し、使用時のみスタッフが見守る','小学生用の軽量アルミゴールであれば倒れても軽いため固定を省略する','風速が強い日だけゴールポストの後ろに補助員を立たせて支える'],'専用の杭（ペグ）や規定の重り（ウエイト）で確実に固定し、フレームにぶら下がらないよう指導する','ゴール転倒は重大事故に直結します。使用前の固定確認とぶら下がり禁止の徹底が不可欠です。',null],
+  [3,'s','熱中症が疑われる選手に「呼びかけへの反応がおかしい・自分で水分を飲めない・意識障害がある」場合の最も適切な対応はどれですか？',['直ちに救急車（119番）を要請し、到着するまで首・脇の下・太ももの付け根を氷嚢や冷たい水で全力冷却する','意識を覚醒させるためスポーツドリンクを少しずつ口に含ませて様子を見る','涼しい室内に寝かせて30分ほど経過を見てから病院受診を判断する','保護者の到着を待ってから自家用車で近くのクリニックへ搬送する'],'直ちに救急車（119番）を要請し、到着するまで首・脇の下・太ももの付け根を氷嚢や冷たい水で全力冷却する','意識障害や自力飲水不能は重度熱中症（熱射病）のサインです。119番通報と太い血管の徹底冷却が救命の鍵です。',null],
+  [3,'t','脳震盪を受傷した選手が症状が完全に消える前に再び頭部に衝撃を受けることで致命的な脳腫脹を起こす危険な現象を「セカンド〇〇〇〇〇症候群」と言いますか？',null,'インパクト','セカンドインパクト症候群を防ぐため、脳震盪の疑いがある選手は当日の復帰を厳禁とします。',null],
+  [3,'s','試合前の用具チェックにおいて、選手が身につけることが禁止されている危険物はどれですか？',['ピアス・ネックレス・指輪・金属製ヘアピンなどの装身具','すね当て（シンガード）とそれを完全に覆うソックス','スポーツ用の柔らかい布製ヘアバンド','規定のサイズ・空気圧を満たしたサッカーボール'],'ピアス・ネックレス・指輪・金属製ヘアピンなどの装身具','装身具はテープで覆っても危険であるため、すべて外すことが競技規則で義務付けられています。',null],
+  [3,'s','夏季の練習・試合における水分補給の最も適切なタイミングと飲料の選び方はどれですか？',['喉の渇きを感じる前から15〜20分おきにこまめに補給し、発汗が多い時は塩分（0.1〜0.2%）と糖質を含む飲料を選ぶ','胃腸への負担を減らすため練習中は一口ずつにとどめ、終了後に一気に補給する','吸収速度を最優先するため、発汗量に関わらず塩分を含まない真水のみを飲み続ける','集中力を高めるためカフェインを含む冷たい飲料を休憩ごとに補給する'],'喉の渇きを感じる前から15〜20分おきにこまめに補給し、発汗が多い時は塩分（0.1〜0.2%）と糖質を含む飲料を選ぶ','真水のみの大量摂取は自発的脱水や低ナトリウム血症を招くため、塩分補給が重要です。',null],
+  [3,'t','怪我の応急処置において、RICE処置に「保護（Protection）」を加えた5つの頭文字を表す半角英大文字5文字は何ですか？',null,'PRICE','Protection（保護）・Rest（安静）・Ice（冷却）・Compression（圧迫）・Elevation（挙上）のPRICE処置が標準的です。',null],
+  [3,'s','鼻血が出た選手に対する正しい応急処置はどれですか？',['椅子に座らせて顔をやや下向きにし、小鼻（鼻の柔らかい部分）を10〜15分ほど指でしっかりつまんで圧迫する','仰向けに寝かせて顔をやや上向きにし、冷たいタオルで鼻筋を冷やす','首の後ろを軽く叩きながらティッシュを鼻の奥まで詰めて止血する','血圧を下げるため深い深呼吸を繰り返しながら立ったまま安静にする'],'椅子に座らせて顔をやや下向きにし、小鼻（鼻の柔らかい部分）を10〜15分ほど指でしっかりつまんで圧迫する','上を向くと血液が気道や胃に入るため、下向きで小鼻を直接圧迫します。',null],
+  [3,'s','練習や大会会場に到着した際、指導者が活動開始前に必ず確認しておくべき安全管理項目はどれですか？',['AEDの設置場所・緊急車両の進入経路・グラウンド内の危険物の有無','相手チームの直近の試合結果と主力選手のポジション配置','保護者の観戦エリアの日当たりとベンチの設置数','試合終了後の解散場所と周辺のコインパーキングの空き状況'],'AEDの設置場所・緊急車両の進入経路・グラウンド内の危険物の有無','活動前の「AED位置確認」と「ピッチ点検」は指導者の必須ルーティンです。',null],
+  [3,'m','アキレス腱断裂や前十字靭帯（ACL）損傷などの重篤な下肢の怪我を予防するために有効な取り組みをすべて選んでください。',['着地時の膝の向き（つま先と膝を揃える）や体幹安定性を高める予防プログラムの導入','急激な方向転換や減速動作を正しい姿勢で行う神経筋トレーニング','疲労が蓄積した状態での無理な追い込み練習を避け、適切な休養を取ること','練習前の動的ウォーミングアップで股関節・足首の可動域を高めること'],['着地時の膝の向き（つま先と膝を揃える）や体幹安定性を高める予防プログラムの導入','急激な方向転換や減速動作を正しい姿勢で行う神経筋トレーニング','疲労が蓄積した状態での無理な追い込み練習を避け、適切な休養を取ること','練習前の動的ウォーミングアップで股関節・足首の可動域を高めること'],'予防エクササイズ（FIFA 11+など）・神経筋トレ・疲労管理・動的ウォームアップの4つすべてがACL損傷リスクを下げます。（4つすべて正解）',null],
+  [3,'s','雷鳴が聞こえた後に建物内へ退避しました。練習を再開してよい安全基準の目安はどれですか？',['最後の雷鳴が聞こえてから少なくとも30分以上経過し、安全が確認された後','雨が小降りになり、空の雲が薄くなり始めたことを確認した直後','最後の雷鳴が止んでから10分ほど経過し、稲光が見えなくなった後','遠方で雷鳴が聞こえていても、頭上に黒雲がなければ再開してよい'],'最後の雷鳴が聞こえてから少なくとも30分以上経過し、安全が確認された後','最後の雷鳴から30分以上の待機が国際的な安全基準です。',null],
+  [3,'s','怪我で練習を休んでいた選手が医療機関の許可を得てチーム練習に合流する際、指導者が取るべき最も安全な復帰ステップはどれですか？',['ジョギングやパス等の基礎メニューから始め、対人接触のない練習を経て段階的にフルメニューへ戻す','試合勘を早く取り戻すため、復帰初日からミニゲームにフル出場させて動きを確認する','本人が「痛みはない」と申告すれば、当日から通常の対人メニューに合流させる','完全に元の体力に戻るまで、チーム練習には参加させず自宅での自主リハビリのみを続けさせる'],'ジョギングやパス等の基礎メニューから始め、対人接触のない練習を経て段階的にフルメニューへ戻す','段階的な負荷漸増を行うことで、再発や別の部位の代償性障害を防げます。',null],
+  [3,'s','胸部への衝撃による心臓震盪のリスクを減らすために、育成年代の現場で実践できる予防策として最も適切なものはどれですか？',['近距離からの強いシュートを胸でブロックする練習を控え、胸部を保護する姿勢や適切な距離設定を行う','胸トラップの練習を完全に廃止し、浮き球はすべて足または頭のみで処理させる','空気圧を規定より低めに設定したボールのみを公式戦・練習で使用する','胸部への衝撃に耐えられるよう、上体の筋力トレーニングを重点的に行う'],'近距離からの強いシュートを胸でブロックする練習を控え、胸部を保護する姿勢や適切な距離設定を行う','危険な近距離ブロック練習を避け、万が一に備えてAEDを常備します。',null],
+  [3,'s','暑さ指数（WBGT）の算出において、最も大きな割合（70%）を占める気象要素はどれですか？',['湿球温度（湿度）','乾球温度（気温）','黒球温度（輻射熱）','風速と日照時間'],'湿球温度（湿度）','WBGTは「湿球温度7：黒球温度2：乾球温度1」で算出され、湿度が高いと熱中症リスクが急上昇します。',null],
+  [3,'s','歯が根元から抜け落ちてしまった場合の応急処置として、歯科医院へ持参する際の最も適切な保存方法はどれですか？',['歯の根元をこすらず、歯の保存液または冷たい牛乳に浸して30分〜1時間以内に歯科へ持参する','砂や泥を落とすため水道水でよく洗い流し、清潔なガーゼに包んで持参する','感染を防ぐためアルコール消毒液に浸してから密閉容器で持参する','乾燥を防ぐためティッシュペーパーに水を含ませて包んで持参する'],'歯の根元をこすらず、歯の保存液または冷たい牛乳に浸して30分〜1時間以内に歯科へ持参する','歯根膜を生かしたまま保存液や牛乳に浸して早急に受診することで再植の成功率が高まります。',null],
+  [3,'t','一次救命処置（BLS）において、意識・呼吸がない傷病者の胸の真ん中を強く速く押す手技を漢字4文字で何と言いますか？',null,'胸骨圧迫','絶え間ない胸骨圧迫（1分間に100〜120回・約5cmの深さ）が脳と心臓への血流を維持します。',null],
+  [3,'s','AEDを使用する際、電気ショックのボタンを押す直前に周囲の人へ必ず確認・指示する安全行動はどれですか？',['「離れてください！」と声をかけ、誰も傷病者の体に触れていないことを目視確認する','体が動かないよう周囲のスタッフで傷病者の肩と足首を軽く押さえておく','胸が汗で濡れている場合は時間を優先し、拭かずにそのまま上からパッドを貼る','小学生には通電量が強すぎるため、必ず成人用パッドではなく手動マッサージに切り替える'],'「離れてください！」と声をかけ、誰も傷病者の体に触れていないことを目視確認する','通電時に触れていると周囲の人が感電する恐れがあるため、必ず「離れて！」と声かけと目視確認を行います。',null],
+  [3,'s','練習中に選手がすり傷（擦過傷）を負った際の処置として、現在の医療・スポーツ現場で推奨される「湿潤療法」の基本はどれですか？',['水道水で砂や泥をしっかり洗い流した後、ワセリンや被覆材等で傷口を乾燥させず保護する','細菌感染を防ぐため消毒液を十分にかけ、ガーゼを当てて傷口を乾燥させる','通気性を良くするため傷口を洗った後は何も貼らずに自然乾燥させる','出血を早く止めるため傷口を氷嚢で直接15分間冷やし続ける'],'水道水で砂や泥をしっかり洗い流した後、ワセリンや被覆材等で傷口を乾燥させず保護する','十分な水道水での洗浄と乾燥させない湿潤環境の維持により、痛みが少なく綺麗に早く治ります。',null],
+  [3,'m','脳震盪の疑いがある選手に見られる代表的な「レッドフラッグ（直ちに救急搬送が必要な危険サイン）」をすべて選んでください。',['意識消失、または呼びかけへの反応が鈍い・会話が噛み合わない','繰り返す嘔吐や、時間の経過とともに悪化する激しい頭痛','手足のしびれ・麻痺、けいれん発作、視界の異常（二重に見える）','プレー直後に少し息が上がっているが会話も歩行も完全に正常である'],['意識消失、または呼びかけへの反応が鈍い・会話が噛み合わない','繰り返す嘔吐や、時間の経過とともに悪化する激しい頭痛','手足のしびれ・麻痺、けいれん発作、視界の異常（二重に見える）'],'レッドフラッグが1つでもあれば迷わず119番通報を行います。（3つ正解）',null],
+  [3,'s','RICE処置における「冷却（アイシング）」の適切な実施時間と凍傷を防ぐ配慮はどれですか？',['氷嚢やビニール袋に入れた氷を使い、15〜20分程度冷やしたら一度外して皮膚の状態を確認する','素早く冷やすためコールドスプレーを患部の至近距離から30秒間噴射する','冷却効果を高めるため冷凍庫の保冷剤を直接素肌にテープで固定して1時間冷やす','血流を促して回復を早めるため、受傷直後から温湿布を貼って様子を見る'],'氷嚢やビニール袋に入れた氷を使い、15〜20分程度冷やしたら一度外して皮膚の状態を確認する','保冷剤は凍傷リスクが高いため、氷水や氷嚢で15〜20分を目安に冷やします。',null],
+  [3,'t','サッカー活動中の怪我や移動中の事故に備え、選手・指導者・スタッフが必ず加入しておくべき保険を「スポーツ〇〇保険」と言いますか？',null,'安全','スポーツ安全保険に加入しておくことで、活動中・往復中の万が一の怪我や賠償責任に備えることができます。',null],
+  [3,'s','冬の寒冷環境下での練習・試合において、低体温症や肉離れを防ぐために指導者が行うべき安全配慮はどれですか？',['ウォーミングアップの時間を長めに取り、待機中の控え選手にはベンチコートや防寒着を着用させる','寒さに体を慣らすため試合と同じ半袖・短パンのユニフォーム姿でアップを行わせる','冬は発汗量が少ないため休憩時間を短縮し、練習終了後にまとめて給水させる','体を早く温めるため集合直後にウォーミングアップなしで全力ダッシュを行う'],'ウォーミングアップの時間を長めに取り、待機中の控え選手にはベンチコートや防寒着を着用させる','寒冷時は筋肉の柔軟性が低下し肉離れが起きやすく、また冬でも脱水が起こるため適切な防寒と給水が必要です。',null],
+  [3,'s','人工芝グラウンドで夏季（晴天の日中）に活動する際、天然芝や土と比べて特に注意すべき熱中症リスクの要因は何ですか？',['黒いゴムチップや人工芝表面の照り返し（輻射熱）により、表面温度が50〜60℃近くまで上昇すること','人工芝のクッション性が低いため、走行時のエネルギー消費が倍増すること','人工芝は表面が滑りやすいため、急停止動作による筋肉疲労が蓄積すること','人工芝では砂ぼこりが立たないため、湿度が極端に低下して喉が渇きにくくなること'],'黒いゴムチップや人工芝表面の照り返し（輻射熱）により、表面温度が50〜60℃近くまで上昇すること','背の低い小学生は地面からの輻射熱の影響を強く受けるため、人工芝ではWBGT計を低く計測して管理します。',null],
+  [3,'s','練習中に強い突風や地震が発生した際、屋外グラウンドにいる指導者が最初に取るべき避難行動はどれですか？',['直ちに練習を中止し、ゴールや照明柱・ブロック塀から離れた安全な場所へ誘導する','強風で倒れないよう、近くにいるスタッフと選手でサッカーゴールの支柱を支える','現在のメニューの区切りがつくまで数分間様子を見てから集合をかける','保護者の迎えを待つ間、荷物をまとめるため各自で更衣室や倉庫へ移動させる'],'直ちに練習を中止し、ゴールや照明柱・ブロック塀から離れた安全な場所へ誘導する','自然災害時は構造物の倒壊・飛来物から身を守り、全員の点呼と安全確保を最優先します。',null],
+  [3,'t','選手や保護者の同意なしに、練習風景の写真や個人成績をSNS等に公開してはならない権利配慮を「〇〇〇〇〇保護」と言いますか？',null,'プライバシー','デジタル時代の安全管理として、肖像権・プライバシー保護およびSNS利用ガイドラインの遵守が不可欠です。',null],
+  [3,'s','遠征時のマイクロバスや保護者の車による送迎において、交通事故・置き去り事故を防ぐための必須安全管理はどれですか？',['乗車時・降車時のダブルチェック（点呼表による人数・氏名確認）と全席シートベルト着用の徹底','出発時に代表者が人数を数え、到着時は各車両の運転手に降車確認を一任する','試合開始時間に間に合わせるため、高速道路では制限速度をやや超えて走行する','荷室が狭い場合は手荷物を膝の上に抱え、補助席や通路も活用して全員を乗せる'],'乗車時・降車時のダブルチェック（点呼表による人数・氏名確認）と全席シートベルト着用の徹底','送迎時の点呼ダブルチェックとシートベルト着用は、子どもの命を守る絶対的な安全ルールです。',null],
+  [3,'s','食物アレルギーを持つ選手が遠征や合宿に参加する際、指導者・スタッフが事前に必ず行うべき安全対策はどれですか？',['対象アレルゲン・緊急連絡先・エピペンの携帯有無と使用手順を事前に書面で共有・確認する','微量であれば問題ないため、配膳時に該当食材だけを取り除いて同じメニューを提供する','食事管理は家庭の責任であるため、合宿中の食事選択は選手本人の判断に任せる','安全を優先するため、アレルギーを持つ選手には持参した菓子パンのみを食べさせる'],'対象アレルゲン・緊急連絡先・エピペンの携帯有無と使用手順を事前に書面で共有・確認する','アナフィラキシーショックは数分で命に関わるため、宿泊施設との連携と緊急時対応の事前準備が不可欠です。',null],
+  [3,'o','グラウンドで発生したヒヤリハット事例をチームの安全向上に活かす手順を順に並べ替えてください。',['ヒヤリハットの内容・場所・状況をスタッフ間で共有し記録する','なぜその危険が生じたのか環境・ルールの原因を分析する','用具配置の変更やルール追加など具体的な再発防止策を実施する','選手・保護者へ安全ルールを周知し定期的に点検を継続する'],null,'ヒヤリハットの共有と再発防止の継続が重大事故を未然に防ぎます。',null],
+  [3,'s','熱中症対策において、練習開始前の「体重測定」や「尿の色チェック」を活用する目的は何ですか？',['練習前後の体重減少率（2%以内が目安）や水分不足のサインを客観的に把握し、脱水状態での運動を防ぐため','練習前後の体重減少量から消費カロリーを計算し、補食の量を決定するため','体格の変化を数値化してポジション適性やフィジカル評価の参考にするため','練習中の給水回数を減らしても問題ない選手を見極めるため'],'練習前後の体重減少率（2%以内が目安）や水分不足のサインを客観的に把握し、脱水状態での運動を防ぐため','体重の2%以上の水分が失われると運動能力の低下と熱中症リスクが急増します。',null],
+  [3,'t','チームや大会において、暴力・暴言・ハラスメントの防止や安全・安心な環境づくりを推進する役割を担う担当者を「〇〇〇〇〇〇オフィサー」と言いますか？',null,'ウェルフェア','ウェルフェアオフィサーは「すべての人に安全で安心なサッカー環境を」という理念のもと、相談窓口や啓発活動を担います。',null],
+
+  /* --- 4: チームマネジメント (40問) --- */
+  [4,'t','小学生年代の大会などで審判がフェアプレーや思いやりある行動を称えて提示するカードを「〇〇〇〇カード」と言いますか？',null,'グリーン','グリーンカードは倒れた相手を助け起こすなどの素晴らしい行動を積極的に称えるフェアプレー推進制度です。',null],
+  [4,'t','サッカー界が掲げる「大切に思うこと」を意味するフェアプレー理念の言葉をカタカナで何と言いますか？',null,'リスペクト','味方・相手・審判・ルール・用具・支えてくれる人々すべてへのリスペクトがサッカーの価値を高めます。',null],
+  [4,'t','年齢・性別・障がい・レベルに関わらず誰もが身近に楽しめる草の根サッカー活動をカタカナで何と言いますか？',null,'グラスルーツ','グラスルーツは「補欠ゼロ・女子サッカー・障がい者サッカー」など誰もが楽しめる開かれた環境づくりを目指します。',null],
+  [4,'s','「プレイヤーズファースト（選手第一主義）」の考え方を最もよく表している行動はどれですか？',['大人の勝利欲や都合ではなく、子どもの安全・健康・将来の成長を最優先に意思決定する','子どもの自主性を尊重するため、練習メニューや試合メンバーをすべて選手自身に決めさせる','全国大会出場という高い目標を掲げ、厳しい競争環境の中で勝ち抜く力を育てる','保護者の満足度を高めるため、大会での成績や順位表を毎週末に共有する'],'大人の勝利欲や都合ではなく、子どもの安全・健康・将来の成長を最優先に意思決定する','子どもたちが主役であり、安全で楽しく成長できる環境を守ることが指導者・保護者の責任です。',null],
+  [4,'s','小学生年代の公式戦で「8人制サッカー」が採用されている最も大きな目的は何ですか？',['1人あたりのボール接触回数と判断の機会を増やし全員が攻守に関われるようにするため','ピッチサイズを狭めることで試合中の走行距離を抑え、成長期の体への負担を減らすため','11人制の戦術システムへスムーズに移行できるようポジション別の専門性を早期に高めるため','登録選手数を少なくして大会運営のスケジュールを効率化し試合数を増やすため'],'1人あたりのボール接触回数と判断の機会を増やし全員が攻守に関われるようにするため','8人制と自由な交代により、一人ひとりの実戦経験値と主体的な判断力を高めることができます。',null],
+  [4,'t','チームや大会で暴力・暴言・ハラスメントを防ぎ子どもの安全と権利を守る担当者を「〇〇〇〇〇〇オフィサー」と言いますか？',null,'ウェルフェア','ウェルフェアオフィサーはすべての子どもたちが笑顔で安全にスポーツを楽しめる環境づくりの相談窓口・推進役を担います。',null],
+  [4,'t','指導者が変わっても軸がブレないようチームで共有する「育成理念・行動指針」をカタカナで何と言いますか？',null,'フィロソフィー','明確なフィロソフィーは選手起用や日々の声かけ、保護者との連携に一貫性をもたらすチームの羅針盤です。',null],
+  [4,'s','チーム内に「心理的安全性（ミスを恐れず挑戦や意見発信ができる状態）」を構築するために、指導者が取るべき行動として最も適切なものはどれですか？',['挑戦した末のミスは学びの機会として受け止め、工夫や意図を具体的に評価する','試合での失点を防ぐため、リスクの高いパスやドリブルは練習中のみに制限する','チームの規律を保つため、上級生の指示に下級生が従う上下関係を明確にする','課題意識を高めるため、試合後のミーティングで個人のミスを全員で分析する'],'挑戦した末のミスは学びの機会として受け止め、工夫や意図を具体的に評価する','心理的安全性は「安心して高い基準に挑戦できる土台」であり、チームの成長を加速させます。',null],
+  [4,'s','育成年代のチーム運営で「出場機会の均等化（補欠ゼロ）」を推進する最も重要な理由は何ですか？',['公式戦の緊張感の中でプレーする経験こそがすべての選手の成長と自己効力感につながるため','勝敗よりもレクリエーション性を重視し、全選手の競技レベルを均一に保つため','指導者が選手選考に悩む時間を減らし、練習指導に集中できるようにするため','保護者からの公平性に関する要望に応え、トラブルを未然に防ぐため'],'公式戦の緊張感の中でプレーする経験こそがすべての選手の成長と自己効力感につながるため','試合に出ることで初めて課題が見つかり、次の練習への意欲が湧きます。',null],
+  [4,'m','保護者と指導者が良好なパートナーシップを築くための望ましい取り組みをすべて選んでください。',['シーズン前にチームの育成方針・安全対策・起用基準を丁寧に共有する','試合中のコーチングは指導者に任せ、保護者は温かい応援に徹するよう依頼する','子どもの成長や良い変化をポジティブにフィードバックする機会を持つ','大会の戦術や起用メンバーについて保護者代表と定期的に協議して決定する'],['シーズン前にチームの育成方針・安全対策・起用基準を丁寧に共有する','試合中のコーチングは指導者に任せ、保護者は温かい応援に徹するよう依頼する','子どもの成長や良い変化をポジティブにフィードバックする機会を持つ'],'指導者と保護者がそれぞれの役割を尊重し合うことで子どもが安心してプレーに集中できます。（3つ正解）',null],
+  [4,'s','グラスルーツ（草の根）活動の普及において大切にされる「3つの柱」の組み合わせとして最も適切なものはどれですか？',['補欠ゼロ（全員出場）・女子サッカーの普及・障がい者サッカー（インクルーシブ）の推進','早期タレント発掘・地域選抜の強化・プロクラブとの連携推進','練習環境の整備・ライセンス指導者の増員・国際大会の誘致','幼児向けスクールの拡大・保護者サポーター制度・地域リーグの昇降格制'],'補欠ゼロ（全員出場）・女子サッカーの普及・障がい者サッカー（インクルーシブ）の推進','誰もがいつでもどこでもサッカーを楽しめる開かれた環境づくりがグラスルーツの理念です。',null],
+  [4,'o','チームや指導現場でハラスメントや不適切な指導を防ぎ、健全な環境を維持する基本サイクルを順に並べ替えてください。',['行動規範・安全ガイドラインの策定と全スタッフ・保護者への共有','練習・試合中の言動の相互チェックとウェルフェア窓口の周知','課題や相談があった際の速やかな事実確認と改善措置の実施','再発防止策の共有と安心して相談できる環境づくりの継続'],null,'明確な基準共有・日常の見える化・迅速な改善対応のサイクルが安全なチーム文化を守ります。',null],
+  [4,'s','試合終了後に審判員や対戦相手に対して取るべき「リスペクト」に基づく最も適切な行動はどれですか？',['勝敗に関わらず互いに感謝を込めて挨拶や握手を交わし、判定への不満をぶつけない','悔しさを次の成長につなげるため、敗戦時は挨拶を簡潔に済ませてすぐミーティングを行う','判定の基準を明確にするため、試合後にキャプテンから審判員へ質問を行う','相手チームのラフプレーについて、大会本部へ抗議文を提出して改善を求める'],'勝敗に関わらず互いに感謝を込めて挨拶や握手を交わし、判定への不満をぶつけない','相手と審判がいなければ試合は成り立ちません。互いへの敬意と感謝がスポーツマンシップの基本です。',null],
+  [4,'t','チームの指導者・選手・保護者が共通して守るべき倫理基準や行動の約束事をまとめた文書を「行動〇〇〇〇〇〇」と言いますか？',null,'ガイドライン','行動ガイドラインを明文化して共有することで、立場を超えた共通認識と安心感が生まれます。',null],
+  [4,'s','自分のユニフォーム・スパイク・チーム共用ボールなどの用具管理において、育成年代の選手に身につけさせるべき最も大切な姿勢はどれですか？',['準備や片付け、空気入れや泥落としを選手自身で行い、道具と支えてくれる人への感謝を育む','練習時間を最大限に確保するため、用具の準備や片付けは保護者が協力して行う','共用ボールやビブスの管理は担当の用具係を1人決めて責任を持って行わせる','スパイクの手入れは週1回の休養日に行い、平日は練習後のストレッチを優先する'],'準備や片付け、空気入れや泥落としを選手自身で行い、道具と支えてくれる人への感謝を育む','自分の身の回りの管理と協力して片付ける習慣は、自立心と仲間への思いやりを育てます。',null],
+  [4,'s','複数の指導者が連携してトレーニングを運営する際、最も効果的な役割分担はどれですか？',['練習前に指導テーマと役割（全体進行・個別声かけ・安全管理等）を共有し、一貫したメッセージを送る','多様な視点を選手に与えるため、それぞれのコーチが独自の気づきを自由に声かけする','メインコーチの指導に集中させるため、アシスタントコーチは用具準備とボール拾いに専念する','選手の反応を見ながら柔軟に進めるため、練習メニューの進行はその場で相談して決める'],'練習前に指導テーマと役割（全体進行・個別声かけ・安全管理等）を共有し、一貫したメッセージを送る','指導者間の事前ブリーフィングと役割分担により、指導の一貫性と安全管理の質が大きく高まります。',null],
+  [4,'t','障がいや年齢・性別・経験の違いに関わらず、すべての人を包み込み共に楽しむスポーツのあり方を「〇〇〇〇〇〇〇〇サッカー」と言いますか？',null,'インクルーシブ','インクルーシブサッカーは多様性を尊重する共生社会の象徴です。',null],
+  [4,'s','試合会場や遠征先の公共施設・ベンチ周辺を利用する際、チームとして徹底すべきマナーはどれですか？',['来た時よりも美しくを心がけ、ゴミの持ち帰りや荷物の整頓、施設スタッフへの挨拶を徹底する','使用料に含まれている清掃の範囲を確認し、指定のゴミ箱へ分別して廃棄する','次の試合のチームに迷惑がかからないよう、荷物だけを素早くまとめて退室する','更衣室やトイレは大会本部スタッフが巡回清掃するためそのまま利用する'],'来た時よりも美しくを心がけ、ゴミの持ち帰りや荷物の整頓、施設スタッフへの挨拶を徹底する','ピッチ外での振る舞い（オフ・ザ・ピッチ）は、地域社会から応援されるチームづくりの土台です。',null],
+  [4,'s','チーム内で選手同士の意見の食い違いやトラブルが起きた際、指導者が取るべき最も教育的価値の高い対応はどれですか？',['双方の言い分を冷静に聴いたうえで、選手同士が対話して解決策を見つけられるようファシリテートする','規律を乱さないよう、指導者が双方の意見を聞いたうえでその場で正しい解決策を指示する','チーム内の結束を保つため、キャプテンを中心に選手たちだけで話し合って解決させる','感情が落ち着くまで双方を練習から外し、謝罪が済むまで別メニューで調整させる'],'双方の言い分を冷静に聴いたうえで、選手同士が対話して解決策を見つけられるようファシリテートする','対話を通じて互いの立場を理解し合意形成する経験は、生涯役立つ社会性とチームワークを育みます。',null],
+  [4,'m','持続可能な地域スポーツクラブ・育成チームの運営において重要なガバナンスの要素をすべて選んでください。',['会計・会費の透明性の確保と保護者・会員への定期的な報告','スポーツ安全保険への加入と緊急時連絡網・事故対応マニュアルの整備','特定の個人に権限が集中しすぎない複数人での運営・意思決定体制','指導方針や規約を明文化し、定期的な見直しと情報共有を行う仕組み'],['会計・会費の透明性の確保と保護者・会員への定期的な報告','スポーツ安全保険への加入と緊急時連絡網・事故対応マニュアルの整備','特定の個人に権限が集中しすぎない複数人での運営・意思決定体制','指導方針や規約を明文化し、定期的な見直しと情報共有を行う仕組み'],'透明性・リスク管理・複数体制・明文化の4つすべてが、安心して通えるクラブを支えます。（4つすべて正解）',null],
+  [4,'s','試合中にベンチで控えている選手（サブメンバー）に対して、指導者が伝えるべき前向きな役割はどれですか？',['ピッチの状況を一緒に観察して自分の出番に備え、仲間の良いプレーをポジティブな声で後押しすること','交代出場時に最高のパフォーマンスを出せるよう、ベンチで体力を温存しながら静かに待機すること','ピッチ内の選手のポジションズレやミスを見つけて、ベンチから具体的に指示を送ること','ウォーミングアップエリアで常に体を動かし続け、いつでも交代できるよう準備すること'],'ピッチの状況を一緒に観察して自分の出番に備え、仲間の良いプレーをポジティブな声で後押しすること','全員が「チームの一員」として試合に参加する意識を持つことで、交代出場時の即応力と一体感が高まります。',null],
+  [4,'s','大会や遠征のスケジュールを組む際、選手の健康と学業・家庭生活を守るために最も配慮すべき点はどれですか？',['過密日程による連戦を避け、移動時間・睡眠時間・オフの確保を含めた無理のない計画を立てる','実戦経験を最大化するため、週末は2日連続で複数の招待大会へ積極的に参加する','保護者の送迎負担を減らすため、早朝集合・夕方解散で1日に多くの試合を消化する','公式戦の直前期は学業や行事よりもチーム練習への参加を優先するよう協力を求める'],'過密日程による連戦を避け、移動時間・睡眠時間・オフの確保を含めた無理のない計画を立てる','適切な試合数と休養日のバランスを保つことが、バーンアウトや怪我を防ぎ長期的な成長を支えます。',null],
+  [4,'s','指導者自身が指導の質を高め続ける「省察的実践（リフレクティブ・プラクティス）」として最も適切な習慣はどれですか？',['練習や試合の後に「狙いどおりに機能した点・選手の反応・次回の改善点」を簡潔に振り返り記録する','うまくいかなかったメニューの原因を分析し、選手の技術不足を補うドリルを追加する','実績のある指導書の手順どおりにメニューを実践し、計画の達成度を確認する','指導の軸がブレないよう、他の指導者の意見に左右されず自分の手法を継続する'],'練習や試合の後に「狙いどおりに機能した点・選手の反応・次回の改善点」を簡潔に振り返り記録する','指導者自身が学び続ける姿勢を持つことが、選手の成長環境を最も豊かにします。',null],
+  [4,'t','育成年代のチームで全員が試合経験を積めるようにし、ベンチで待つだけの選手を作らない取り組みを「〇〇ゼロ」と言いますか？',null,'補欠','「補欠ゼロ」は、公式戦や交流戦を通じてすべての選手に平等な成長機会を保障するグラスルーツの中核理念です。',null],
+  [4,'s','保護者から「うちの子をもっと試合に出してほしい」と相談を受けた際、指導者の最も適切な対応はどれですか？',['保護者の想いを丁寧に聴いたうえで、事前に共有しているチームの育成方針と起用基準に基づき成長過程を説明する','公平性を保つため「全員同じ基準で選考しているので任せてほしい」と端的に伝える','保護者の納得を得るため、翌週の練習試合からその選手の出場時間を意図的に増やす','他の選手との比較データを提示して、現在の実力差と課題点を客観的に説明する'],'保護者の想いを丁寧に聴いたうえで、事前に共有しているチームの育成方針と起用基準に基づき成長過程を説明する','日頃からの透明性ある方針共有と傾聴の姿勢が、保護者との信頼関係を強固にします。',null],
+  [4,'s','チーム内で「キャプテン制」を導入する際、育成年代において最も教育的効果が高い運用方法はどれですか？',['特定の1人だけに固定せず、輪番制や役割分担を取り入れ全員にリーダーシップを経験させる','チーム内で最も実力と発言力のある選手を1年間固定し、責任感を育てる','指導者が指名した模範的な選手にキャプテンを任せ、他の選手のお手本にさせる','試合当日のコイントスや挨拶のみを担当する形式的な役割として運用する'],'特定の1人だけに固定せず、輪番制や役割分担を取り入れ全員にリーダーシップを経験させる','多様なリーダーシップを全員が経験することで、自律した集団が育ちます。',null],
+  [4,'t','チームが目指す理想の姿や長期的な方向性を言葉にしたものを「チーム〇〇〇〇」と言いますか？',null,'ビジョン','共有されたチームビジョンがあることで、選手・指導者・保護者が同じ方向を向いて協力できます。',null],
+  [4,'s','勝利や大会結果だけでなく、日々の挨拶・時間厳守・仲間への思いやりなどの行動習慣を大切にする考え方を何と言いますか？',['オフ・ザ・ピッチ','オン・ザ・ボール','イン・プレー','フェア・コンダクト'],'オフ・ザ・ピッチ','ピッチ外の生活習慣や人間性の成長が、結果としてピッチ内の判断力や協調性を高めます。',null],
+  [4,'s','試合中に保護者席から「早く蹴れ！」といった指示やネガティブなヤジが飛んでいる場合、クラブとして取るべき望ましい対応はどれですか？',['保護者会や案内文を通じて「選手の判断を奪わない温かい応援」を丁寧に呼びかける','選手たちが集中できるよう、ベンチの指導者からさらに大きな声で正しい戦術指示を送る','試合の進行を妨げないよう、試合後に保護者代表へ個別に注意を依頼する','トラブルを防ぐため、保護者観戦エリアをピッチから離れた場所へ移動させる'],'保護者会や案内文を通じて「選手の判断を奪わない温かい応援」を丁寧に呼びかける','保護者の応援マナーの共有は、子どもたちがのびのびと自分で考えてプレーする環境を守るために欠かせません。',null],
+  [4,'m','地域クラブにおいて、保護者の過度な当番負担を軽減し誰もが参加しやすい持続可能な運営を行うための工夫をすべて選んでください。',['連絡網や出欠管理にデジタルツールを活用し、アナログ作業を減らす','お茶当番などの過度な義務を廃止または最小化し、できる人ができる範囲で協力する体制にする','指導者と運営スタッフの役割を整理し、保護者が安心して子どもを預けられる仕組みを作る','遠征の配車や会場設営について、家庭の事情に応じた柔軟な協力体制を整える'],['連絡網や出欠管理にデジタルツールを活用し、アナログ作業を減らす','お茶当番などの過度な義務を廃止または最小化し、できる人ができる範囲で協力する体制にする','指導者と運営スタッフの役割を整理し、保護者が安心して子どもを預けられる仕組みを作る','遠征の配車や会場設営について、家庭の事情に応じた柔軟な協力体制を整える'],'デジタル活用・義務廃止・役割整理・柔軟な協力の4つすべてが、保護者の負担を減らしスポーツの入り口を広げます。（4つすべて正解）',null],
+  [4,'t','法令や競技規則・倫理規定を遵守し、不正や不祥事を防ぐ組織運営の基本原則を「コンプラ〇〇〇〇」と言いますか？',null,'イアンス','コンプライアンスの徹底は、地域社会から信頼されるスポーツ団体の大前提です。',null],
+  [4,'s','地域のお祭り清掃活動や高齢者施設との交流、小学校でのサッカー教室など、チームが「地域貢献活動」に取り組む最も大きな意義は何ですか？',['地域社会とのつながりと感謝の心を育み、地域から愛され応援されるクラブ文化を築くため','地域のスポンサー企業を増やし、クラブの運営資金や遠征費を安定させるため','グラウンドの優先利用枠を確保し、練習環境を充実させるため','地域の子どもたちを勧誘し、チームの登録人数を増やして強化につなげるため'],'地域社会とのつながりと感謝の心を育み、地域から愛され応援されるクラブ文化を築くため','地域に根ざした活動は、子どもたちに社会の一員としての自覚と豊かな人間性を育みます。',null],
+  [4,'s','指導者が「体罰・暴言・人格否定」を絶対に行ってはならない理由として、最も本質的なものはどれですか？',['子どもの人権と尊厳を傷つけ、恐怖による服従は主体的な思考力やスポーツへの愛情を奪うため','大会規定の懲罰対象となり、チームの公式戦出場資格が停止されるため','保護者との信頼関係が損なわれ、退団者が増えてチーム運営が困難になるため','指導者のライセンス資格が剥奪され、指導現場に立てなくなるため'],'子どもの人権と尊厳を傷つけ、恐怖による服従は主体的な思考力やスポーツへの愛情を奪うため','いかなる理由があっても暴力・暴言・ハラスメントは人権侵害であり、完全に根絶すべき行為です。',null],
+  [4,'o','新年度のチーム立ち上げ・シーズン開始時に指導者が行うべき「チームマネジメントの基本ステップ」を順に並べ替えてください。',['育成理念（フィロソフィー）と年間活動計画・安全方針を策定する','指導スタッフ間で指導方針・役割分担・緊急時対応を共有する','保護者説明会で活動方針・会費・連絡体制・応援マナーを説明する','選手たちとチームの目標や約束事を対話しながら設定する'],null,'理念策定 → スタッフ共有 → 保護者説明 → 選手との合意形成の順に進めることで安定した運営ができます。',null],
+  [4,'s','審判資格を持つ指導者やユース審判員を育成し、チーム全体でルール理解を深めることで得られる最も良い効果はどれですか？',['競技規則の正しい理解と審判へのリスペクトが高まり、フェアでクリーンなプレーが増えること','審判の判定傾向を把握し、ファウルを受けやすい有利なポジション取りができるようになること','練習試合での審判派遣費用を抑え、クラブの運営コストを削減できること','試合中の微妙な判定に対して、ルールに基づき論理的に異議を唱えられるようになること'],'競技規則の正しい理解と審判へのリスペクトが高まり、フェアでクリーンなプレーが増えること','ルールを深く知ることは戦術的な賢さにもつながり、同時に審判員への敬意を育みます。',null],
+  [4,'t','年齢や体力の違いに関わらず、走らずに歩いてプレーすることで誰もが安全に楽しめるインクルーシブなサッカーを「〇〇〇〇〇〇フットボール」と言いますか？',null,'ウォーキング','ウォーキングフットボールは接触プレーや走行を禁止することで、世代や障がいを超えて一緒に楽しめます。',null],
+  [4,'s','体験練習に参加した初心者や新しく入団した選手がチームに早く馴染めるようにするためのマネジメント上の配慮はどれですか？',['歓迎の挨拶と自己紹介の場を作り、世話役のバディ（ペア選手）をつけてルールや流れを優しく教える','自立心を育てるため、まずは経験者と同じ練習に入ってもらい本人の適応力を見守る','基礎技術を身につけてから合流できるよう、最初の1ヶ月は別メニューで練習させる','経験者と同じグループに入れて高いレベルを体感させ、競争心を刺激する'],'歓迎の挨拶と自己紹介の場を作り、世話役のバディ（ペア選手）をつけてルールや流れを優しく教える','最初の一歩を温かく迎え入れるチーム文化が、仲間の多様性を尊重する心を育てます。',null],
+  [4,'s','チームが「勝利を目指すこと」と「育成・普及（楽しさ）」のバランスを保つために最も適切な考え方はどれですか？',['試合では全力を尽くして勝利を目指しつつ、勝敗の結果だけでなくプレーの内容や成長プロセスを正当に評価する','育成年代では勝敗よりも楽しさを優先し、試合結果には一切こだわらないよう指導する','公式戦は勝利を目指してベストメンバーで戦い、交流戦は楽しさ重視で全員出場させる','勝利こそが最大の楽しさにつながるため、まずは勝つための戦術徹底を最優先する'],'試合では全力を尽くして勝利を目指しつつ、勝敗の結果だけでなくプレーの内容や成長プロセスを正当に評価する','全力を尽くすからこそ勝利の喜びと敗戦の学びがあり、その過程を評価することが真の育成につながります。',null],
+  [4,'m','チーム内の情報共有（練習日程・会場案内・緊急連絡など）を円滑かつ安全に行うための基本ルールをすべて選んでください。',['変更や中止の連絡は余裕を持って早めに発信し、既読や返信で伝達漏れを防ぐ','保護者の連絡先や児童の個人情報は厳重に管理し、目的外利用や第三者への開示をしない','緊急時（雷・熱中症・悪天候）の連絡フローと迎えのルールを事前に決めておく','連絡窓口を一本化し、情報が錯綜しないよう発信ルールを明確にしておく'],['変更や中止の連絡は余裕を持って早めに発信し、既読や返信で伝達漏れを防ぐ','保護者の連絡先や児童の個人情報は厳重に管理し、目的外利用や第三者への開示をしない','緊急時（雷・熱中症・悪天候）の連絡フローと迎えのルールを事前に決めておく','連絡窓口を一本化し、情報が錯綜しないよう発信ルールを明確にしておく'],'迅速な連絡・個人情報保護・緊急時フロー・窓口一本化の4つすべてが安全な連絡体制の基盤です。（4つすべて正解）',null],
+  [4,'s','サッカーを通じて育まれる「ライフスキル（社会で生きる力）」として最も代表的な組み合わせはどれですか？',['コミュニケーション力・協調性・目標設定力・感情のコントロール・他者へのリスペクト','勝利への執着心・相手の弱点を突く駆け引き力・個人で打開する突破力','指導者の指示を正確に記憶する力・規律に忠実に従う服従心','ライバルに打ち勝つ競争心・結果を最優先する合理的な判断力'],'コミュニケーション力・協調性・目標設定力・感情のコントロール・他者へのリスペクト','サッカーは人生の縮図であり、ピッチ上で培った主体性と協調性は生涯の財産となります。',null]
+];
+
+/* ===== 4. 状態・ストレージ・ユーティリティ ===== */
+var PASS='coach2026',SKEY='soccer_kentei_unlock_v9';
+var st={unlocked:false,cnt:10,mode:'basic',deck:[],idx:0,score:0,recs:[],mSel:{},oCand:[],oSel:[],done:false,filter:'wrong'};
+
+function checkSerialOrPass(raw){
+  var v=(raw||'').trim();
+  if(!v)return false;
+  if(v.toLowerCase()===PASS)return true;
+  var up=v.toUpperCase();
+  var m=/^SC-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(up);
+  if(!m)return false;
+  var body=m[1]+m[2],h=0;
+  for(var i=0;i<body.length;i++){h=(h*31+body.charCodeAt(i))%997;}
+  return(h%7)===0;
+}
+
+try{if(localStorage.getItem(SKEY)==='1')st.unlocked=true;}catch(e){}
+function saveUnlock(){try{localStorage.setItem(SKEY,'1');}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function shuf(a){var c=a.slice();for(var i=c.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=c[i];c[i]=c[j];c[j]=t;}return c;}
+function norm(s){
+  if(!s)return'';
+  return String(s).trim()
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
+    .replace(/[ぁ-ゖ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x60);})
+    .replace(/[\s　・\-ー－_＿「」『』（）()]/g,'')
+    .toUpperCase();
+}
+
+function scrollTopMost(){
+  var exec=function(){
+    try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){}
+    try{window.scrollTo(0,0);}catch(e){}
+    try{document.documentElement.scrollTop=0;}catch(e){}
+    try{document.body.scrollTop=0;}catch(e){}
+    var appEl=document.querySelector('.app');
+    if(appEl)appEl.scrollTop=0;
+    document.querySelectorAll('.scr').forEach(function(el){el.scrollTop=0;});
+  };
+  exec();
+  if(window.requestAnimationFrame){
+    window.requestAnimationFrame(exec);
+  }
+  setTimeout(exec,20);
+}
+
+function showScr(id){
+  ['scr-title','scr-mode','scr-quiz','scr-result'].forEach(function(s){
+    var el=$(s);if(el)el.classList.toggle('hidden',s!==id);
+  });
+  scrollTopMost();
+}
+
+function syncModeUI(){
+  $('badge-count').textContent='選択中：'+st.cnt+'問';
+  document.querySelectorAll('.cnt-btn').forEach(function(b){
+    var on=parseInt(b.getAttribute('data-cnt'),10)===st.cnt;
+    b.className=on
+      ?'cnt-btn py-2.5 px-2 rounded-xl font-extrabold text-sm transition cursor-pointer border bg-emerald-500 text-slate-950 border-emerald-300 shadow'
+      :'cnt-btn py-2.5 px-2 rounded-xl font-extrabold text-sm transition cursor-pointer border bg-slate-800/90 text-slate-200 border-slate-700';
+  });
+  if(st.unlocked){
+    $('ico-coach').textContent='🔓';
+    $('bdg-coach').textContent='解放済み';
+    $('bdg-coach').className='m-pil px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold';
+    $('ico-master').textContent='🔓';
+    $('bdg-master').textContent='解放済み';
+    $('bdg-master').className='m-pil px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold';
+    $('btn-open-pass').textContent='✓ 有料版解放済';
+    $('btn-open-pass').className='px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold whitespace-nowrap';
+    var ad1=$('ad-mode-box'),ad2=$('ad-result-box');
+    if(ad1)ad1.classList.add('hidden');
+    if(ad2)ad2.classList.add('hidden');
+  }
+}
+
+/* ===== 5. モード別均等出題ロジック ===== */
+function buildDeck(mode,cnt){
+  var target=mode==='basic'?[0]:(mode==='coach'?[1,2,3,4]:[0,1,2,3,4]);
+  var buckets={};
+  target.forEach(function(g){
+    buckets[g]=shuf(DB.filter(function(item){return item[0]===g;}));
+  });
+  var out=[],order=shuf(target),k=0;
+  while(out.length<cnt){
+    var g=order[k%order.length];
+    if(buckets[g]&&buckets[g].length>0)out.push(buckets[g].pop());
+    k++;
+    if(k>cnt*6+20)break;
+  }
+  return shuf(out);
+}
+
+/* ===== 6. クイズ描画＆採点 ===== */
+function startQuiz(mode){
+  st.mode=mode;
+  st.deck=buildDeck(mode,st.cnt);
+  st.idx=0;st.score=0;st.recs=[];
+  showScr('scr-quiz');
+  renderQ();
+}
+
+function modeName(m){return m==='basic'?'ベーシックモード':(m==='coach'?'指導者モード':'マスターモード');}
+function typeName(t){return t==='s'?'4択':(t==='m'?'複数選択':(t==='o'?'並べ替え':'記述式'));}
+
+function renderQ(){
+  var q=st.deck[st.idx],tot=st.deck.length,num=st.idx+1;
+  st.done=false;st.mSel={};st.oCand=q[1]==='o'?shuf(q[3]):[];st.oSel=[];
+
+  $('q-mode').textContent=modeName(st.mode);
+  $('q-num').textContent=num+' / '+tot;
+  $('q-genre').textContent='📂 '+GENRES[q[0]];
+  $('q-type').textContent=typeName(q[1]);
+  $('q-bar').style.width=Math.round((num/tot)*100)+'%';
+  $('q-text').textContent=q[2];
+
+  var dg=$('q-diag');
+  if(q[6]&&DIAGS[q[6]]){dg.innerHTML=DIAGS[q[6]];dg.classList.remove('hidden');}
+  else{dg.innerHTML='';dg.classList.add('hidden');}
+
+  $('q-fb').classList.add('hidden');
+  var area=$('q-opts'),sbox=$('q-sub-box'),sbtn=$('btn-submit');
+  area.innerHTML='';
+
+  if(q[1]==='s'){
+    sbox.classList.add('hidden');
+    var opts=shuf(q[3]),abc=['A','B','C','D'];
+    opts.forEach(function(opt,i){
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='s-opt w-full text-left rounded-2xl bg-slate-900/95 border border-slate-700 hover:border-emerald-400/60 active:scale-[0.99] transition p-3.5 flex items-start gap-2.5 cursor-pointer shadow';
+      b.innerHTML='<span class="w-6 h-6 rounded-lg bg-slate-800 border border-slate-600 text-emerald-300 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">'+abc[i]+'</span><span class="swrap text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">'+esc(opt)+'</span>';
+      b.onclick=function(){if(!st.done)grade(opt);};
+      area.appendChild(b);
+    });
+  }else if(q[1]==='m'){
+    sbox.classList.remove('hidden');sbtn.disabled=false;sbtn.classList.remove('opacity-40');
+    var tip=document.createElement('div');
+    tip.className='text-xs font-extrabold text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3 py-2';
+    tip.textContent='※当てはまる選択肢をすべてタップして「回答する」を押してください';
+    area.appendChild(tip);
+
+    shuf(q[3]).forEach(function(opt){
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='m-opt w-full text-left rounded-2xl bg-slate-900/95 border border-slate-700 active:scale-[0.99] transition p-3.5 flex items-start gap-2.5 cursor-pointer shadow';
+      b.innerHTML='<span class="m-chk w-6 h-6 rounded-lg bg-slate-800 border border-slate-600 text-transparent font-black text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span><span class="swrap text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">'+esc(opt)+'</span>';
+      b.onclick=function(){
+        if(st.done)return;
+        playTap();
+        if(st.mSel[opt]){
+          delete st.mSel[opt];
+          b.className='m-opt w-full text-left rounded-2xl bg-slate-900/95 border border-slate-700 active:scale-[0.99] transition p-3.5 flex items-start gap-2.5 cursor-pointer shadow';
+          b.querySelector('.m-chk').className='m-chk w-6 h-6 rounded-lg bg-slate-800 border border-slate-600 text-transparent font-black text-xs flex items-center justify-center shrink-0 mt-0.5';
+        }else{
+          st.mSel[opt]=true;
+          b.className='m-opt w-full text-left rounded-2xl bg-emerald-950/70 border-2 border-emerald-400 active:scale-[0.99] transition p-3.5 flex items-start gap-2.5 cursor-pointer shadow';
+          b.querySelector('.m-chk').className='m-chk w-6 h-6 rounded-lg bg-emerald-400 border border-emerald-300 text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5';
+        }
+      };
+      area.appendChild(b);
+    });
+  }else if(q[1]==='o'){
+    sbox.classList.remove('hidden');
+    renderOrder();
+  }else if(q[1]==='t'){
+    sbox.classList.remove('hidden');sbtn.disabled=false;sbtn.classList.remove('opacity-40');
+    var ansStr=q[4],len=ansStr.length,circ=new Array(len+1).join('〇');
+    var firstChar=ansStr.charAt(0);
+    var box=document.createElement('div');
+    box.className='rounded-2xl bg-slate-900/95 border border-slate-700 p-3.5 space-y-2.5';
+    box.innerHTML=
+      '<div class="flex items-center justify-between gap-2 flex-wrap">'+
+      '<span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-black">文字数：'+len+'文字（'+circ+'）</span>'+
+      '<span class="text-xs font-bold text-amber-300">頭文字：「'+esc(firstChar)+'」</span>'+
+      '</div>'+
+      '<input id="q-tinp" type="text" autocomplete="off" placeholder="'+len+'文字で入力（'+circ+'）" class="tinp px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-600 focus:border-emerald-400 focus:outline-none text-white font-extrabold">';
+    area.appendChild(box);
+    var inp=$('q-tinp');
+    if(inp)inp.onkeydown=function(e){if(e.key==='Enter'&&!st.done){e.preventDefault();submitManual();}};
+  }
+  scrollTopMost();
+}
+
+function renderOrder(){
+  var q=st.deck[st.idx],tot=q[3].length,area=$('q-opts'),sbtn=$('btn-submit');
+  sbtn.disabled=st.oSel.length!==tot;
+  sbtn.classList.toggle('opacity-40',st.oSel.length!==tot);
+
+  var h='<div class="rounded-2xl bg-slate-900/95 border border-sky-400/40 p-3 space-y-2">';
+  h+='<div class="flex items-center justify-between gap-2"><span class="text-xs font-extrabold text-sky-300">選択した順番（タップで解除）</span>';
+  h+='<button id="btn-oreset" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 text-[11px] font-bold active:scale-95 cursor-pointer whitespace-nowrap">↺ 並べ直す</button></div>';
+
+  for(var i=0;i<tot;i++){
+    var v=st.oSel[i];
+    if(v){
+      h+='<button type="button" data-sl="'+i+'" class="o-slot w-full text-left rounded-xl bg-emerald-950/70 border border-emerald-400/60 p-2.5 flex items-start gap-2 cursor-pointer">'+
+         '<span class="w-6 h-6 rounded-lg bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">'+(i+1)+'</span>'+
+         '<span class="swrap flex-1 text-xs font-bold text-white leading-relaxed">'+esc(v)+'</span>'+
+         '<span class="text-[11px] font-bold text-emerald-300 shrink-0">✕</span></button>';
+    }else{
+      h+='<div class="rounded-xl bg-slate-950/70 border border-dashed border-slate-700 p-2.5 flex items-center gap-2">'+
+         '<span class="w-6 h-6 rounded-lg bg-slate-800 text-slate-400 font-black text-xs flex items-center justify-center shrink-0">'+(i+1)+'</span>'+
+         '<span class="text-xs text-slate-500 font-bold">下の選択肢をタップして '+(i+1)+'番目 を選択</span></div>';
+    }
+  }
+  h+='</div><div class="space-y-2 pt-1"><div class="text-xs font-extrabold text-slate-300 px-0.5">選択肢（正しい順にタップ）</div>';
+
+  st.oCand.forEach(function(txt,idx){
+    var pos=st.oSel.indexOf(txt);
+    if(pos!==-1){
+      h+='<div class="rounded-2xl bg-slate-900/40 border border-slate-800 p-3 flex items-start gap-2.5 opacity-45">'+
+         '<span class="w-6 h-6 rounded-lg bg-slate-800 text-slate-400 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">'+(pos+1)+'</span>'+
+         '<span class="swrap text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">'+esc(txt)+'</span></div>';
+    }else{
+      h+='<button type="button" data-cd="'+idx+'" class="o-cand w-full text-left rounded-2xl bg-slate-900/95 border border-slate-700 hover:border-sky-400 active:scale-[0.99] transition p-3.5 flex items-start gap-2.5 cursor-pointer shadow">'+
+         '<span class="w-6 h-6 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">＋</span>'+
+         '<span class="swrap text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">'+esc(txt)+'</span></button>';
+    }
+  });
+  h+='</div>';
+  area.innerHTML=h;
+
+  var rb=$('btn-oreset');
+  if(rb)rb.onclick=function(){if(!st.done){playTap();st.oSel=[];renderOrder();}};
+  area.querySelectorAll('.o-slot').forEach(function(b){
+    b.onclick=function(){if(!st.done){playTap();st.oSel.splice(parseInt(b.getAttribute('data-sl'),10),1);renderOrder();}};
+  });
+  area.querySelectorAll('.o-cand').forEach(function(b){
+    b.onclick=function(){
+      if(st.done)return;
+      var t=st.oCand[parseInt(b.getAttribute('data-cd'),10)];
+      if(st.oSel.indexOf(t)===-1&&st.oSel.length<tot){playStep(st.oSel.length);st.oSel.push(t);renderOrder();}
+    };
+  });
+}
+
+function submitManual(){
+  if(st.done)return;
+  var q=st.deck[st.idx];
+  if(q[1]==='m'){
+    var p=Object.keys(st.mSel);if(!p.length)return;
+    grade(p);
+  }else if(q[1]==='o'){
+    if(st.oSel.length!==q[3].length)return;
+    grade(st.oSel.slice());
+  }else if(q[1]==='t'){
+    var inp=$('q-tinp'),v=inp?inp.value.trim():'';
+    if(!v)return;
+    grade(v);
+  }
+}
+
+function grade(u){
+  st.done=true;
+  var q=st.deck[st.idx],ok=false,uDisp='',aDisp='';
+  if(q[1]==='s'){
+    ok=u===q[4];uDisp=u;aDisp=q[4];
+    document.querySelectorAll('.s-opt').forEach(function(b){
+      b.disabled=true;
+      var txt=b.querySelector('span:last-child').textContent;
+      if(txt===q[4])b.className='s-opt w-full text-left rounded-2xl bg-emerald-950/80 border-2 border-emerald-400 p-3.5 flex items-start gap-2.5 shadow';
+      else if(txt===u&&!ok)b.className='s-opt w-full text-left rounded-2xl bg-rose-950/80 border-2 border-rose-400 p-3.5 flex items-start gap-2.5 shadow';
+      else b.classList.add('opacity-50');
+    });
+  }else if(q[1]==='m'){
+    ok=u.length===q[4].length&&q[4].every(function(a){return u.indexOf(a)!==-1;});
+    uDisp=u.join(' ／ ');aDisp=q[4].join(' ／ ');
+    document.querySelectorAll('.m-opt').forEach(function(b){b.disabled=true;});
+  }else if(q[1]==='o'){
+    ok=q[3].every(function(v,i){return u[i]===v;});
+    uDisp=u.map(function(v,i){return(i+1)+'.'+v;}).join(' → ');
+    aDisp=q[3].map(function(v,i){return(i+1)+'.'+v;}).join(' → ');
+  }else if(q[1]==='t'){
+    ok=norm(u)===norm(q[4]);
+    uDisp=u;aDisp=q[4];
+    var inp=$('q-tinp');if(inp)inp.disabled=true;
+  }
+
+  $('q-sub-box').classList.add('hidden');
+  if(ok){st.score++;playOk();}else{playNg();}
+  st.recs.push({q:q,ok:ok,uDisp:uDisp,aDisp:aDisp});
+
+  var fb=$('q-fb'),ft=$('fb-title'),abox=$('fb-ans-box');
+  if(ok){
+    fb.className='rounded-2xl bg-emerald-950/90 border-2 border-emerald-400 p-3.5 shadow-xl mb-3';
+    ft.className='text-base sm:text-lg font-black text-emerald-300 mb-2';
+    ft.textContent='⭕ 正解！ナイスプレー！';
+    abox.classList.add('hidden');
+  }else{
+    fb.className='rounded-2xl bg-rose-950/90 border-2 border-rose-400 p-3.5 shadow-xl mb-3';
+    ft.className='text-base sm:text-lg font-black text-rose-300 mb-2';
+    ft.textContent='❌ 不正解… ポイントを確認しよう';
+    abox.classList.remove('hidden');
+    $('fb-user').textContent='あなたの解答：'+uDisp;
+    $('fb-ans').textContent='正解：'+aDisp;
+  }
+  $('fb-exp').textContent=q[5];
+  $('btn-next').textContent=(st.idx+1>=st.deck.length)?'結果を見る 🏆':'次の問題へ ▶';
+  fb.classList.remove('hidden');
+  try{fb.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}
+}
+
+/* ===== 7. 結果画面＆5軸レーダーチャート ===== */
+function showResult(){
+  showScr('scr-result');
+  playFanfare();
+  var tot=st.deck.length,sc=st.score,pct=Math.round((sc/tot)*100);
+  $('r-mode').textContent=modeName(st.mode)+' 結果';
+  $('r-score').textContent=sc;
+  $('r-total').textContent=tot;
+  $('r-acc').textContent='正答率 '+pct+'%';
+
+  var rk='C（基礎固め）',msg='間違えた問題の図解と解説を確認して、もう一度チャレンジしましょう！';
+  if(pct>=90){rk='S（プロ級マスター）';msg='圧巻の知識と戦術・指導理解度です！ピッチでも指導現場でもトップレベルの判断ができます。';}
+  else if(pct>=75){rk='A（上級ライセンス級）';msg='高いレベルで原理原則が身についています。細部のポイントを押さえれば完璧です！';}
+  else if(pct>=55){rk='B（実践レベル）';msg='重要な基礎はしっかり理解できています。誤答レビューで苦手分野を補強しましょう。';}
+  $('r-rank').textContent='ランク：'+rk;
+  $('r-msg').textContent=msg;
+
+  var stats=[0,1,2,3,4].map(function(){return{c:0,t:0,p:0};});
+  st.recs.forEach(function(r){
+    var g=r.q[0];stats[g].t++;if(r.ok)stats[g].c++;
+  });
+  stats.forEach(function(s){if(s.t>0)s.p=Math.round((s.c/s.t)*100);});
+
+  var rbox=$('r-radar-box');
+  if(st.mode==='master'){
+    rbox.classList.remove('hidden');
+    $('r-radar').innerHTML=buildRadar(stats);
+  }else{
+    rbox.classList.add('hidden');
+  }
+
+  var glist=$('r-genres');glist.innerHTML='';
+  stats.forEach(function(s,g){
+    if(s.t===0)return;
+    var row=document.createElement('div');
+    row.innerHTML=
+      '<div class="flex items-center justify-between gap-2 text-xs font-bold mb-1">'+
+      '<span class="text-slate-200 truncate">'+esc(GENRES[g])+'</span>'+
+      '<span class="text-emerald-300 font-extrabold whitespace-nowrap">'+s.c+'/'+s.t+'問 ('+s.p+'%)</span></div>'+
+      '<div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">'+
+      '<div class="h-full bg-gradient-to-r from-emerald-400 to-sky-400 rounded-full" style="width:'+s.p+'%"></div></div>';
+    glist.appendChild(row);
+  });
+
+  var hasWrong=st.recs.some(function(r){return!r.ok;});
+  st.filter=hasWrong?'wrong':'all';
+  renderReviews();
+}
+
+function buildRadar(stats){
+  var cx=160,cy=128,R=74,lbls=['サッカー理解','コーチング法','発育・発達','安全管理','チーム運営'];
+  function pt(i,r){var a=(-Math.PI/2)+(i*2*Math.PI/5);return[Math.round((cx+R*r*Math.cos(a))*10)/10,Math.round((cy+R*r*Math.sin(a))*10)/10];}
+  var svg='<svg viewBox="0 0 320 255" style="width:100%;max-width:280px;margin:0 auto">';
+  [.25,.5,.75,1].forEach(function(lv){
+    var p=[];for(var i=0;i<5;i++)p.push(pt(i,lv).join(','));
+    svg+='<polygon points="'+p.join(' ')+'" fill="none" stroke="rgba(148,163,184,.28)" stroke-width="1"/>';
+  });
+  for(var a=0;a<5;a++){var o=pt(a,1);svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+o[0]+'" y2="'+o[1]+'" stroke="rgba(148,163,184,.28)" stroke-width="1"/>';}
+  var dp=[];
+  for(var d=0;d<5;d++)dp.push(pt(d,Math.max(.08,stats[d].p/100)).join(','));
+  svg+='<polygon points="'+dp.join(' ')+'" fill="rgba(168,85,247,.35)" stroke="#c084fc" stroke-width="2.5"/>';
+  for(var n=0;n<5;n++){
+    var pv=stats[n].p,dot=pt(n,Math.max(.08,pv/100)),lp=pt(n,1.28);
+    var anc=n===0?'middle':(n<=2?'start':'end');
+    if(n===0)lp[1]-=2;
+    svg+='<circle cx="'+dot[0]+'" cy="'+dot[1]+'" r="4" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/>';
+    svg+='<text x="'+lp[0]+'" y="'+lp[1]+'" fill="#e2e8f0" font-size="10" font-weight="800" text-anchor="'+anc+'">'+lbls[n]+'</text>';
+    svg+='<text x="'+lp[0]+'" y="'+(lp[1]+12)+'" fill="#34d399" font-size="10" font-weight="900" text-anchor="'+anc+'">'+pv+'%</text>';
+  }
+  return svg+'</svg>';
+}
+
+function renderReviews(){
+  var wb=$('tab-wrong'),ab=$('tab-all');
+  wb.className=st.filter==='wrong'
+    ?'py-2.5 px-2 rounded-xl font-extrabold text-xs border transition cursor-pointer bg-rose-500/25 border-rose-400 text-rose-200'
+    :'py-2.5 px-2 rounded-xl font-extrabold text-xs border transition cursor-pointer bg-slate-800 border-slate-700 text-slate-300';
+  ab.className=st.filter==='all'
+    ?'py-2.5 px-2 rounded-xl font-extrabold text-xs border transition cursor-pointer bg-emerald-500/25 border-emerald-400 text-emerald-200'
+    :'py-2.5 px-2 rounded-xl font-extrabold text-xs border transition cursor-pointer bg-slate-800 border-slate-700 text-slate-300';
+
+  var box=$('r-reviews');box.innerHTML='';
+  var list=[];
+  st.recs.forEach(function(r,i){if(st.filter==='all'||!r.ok)list.push({r:r,n:i+1});});
+  if(!list.length){
+    box.innerHTML='<div class="rounded-xl bg-emerald-950/50 border border-emerald-400/30 p-3 text-center text-xs font-bold text-emerald-300">🎉 間違えた問題はありません！全問正解おめでとうございます！</div>';
+    return;
+  }
+  list.forEach(function(it){
+    var r=it.r,q=r.q,det=document.createElement('details');
+    if(!r.ok)det.open=true;
+    det.className='rounded-xl border p-3 '+(r.ok?'bg-slate-950/70 border-emerald-500/30':'bg-rose-950/35 border-rose-400/45');
+    var bdg=r.ok?'<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-black text-[11px] shrink-0">⭕ 正解</span>'
+                :'<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-black text-[11px] shrink-0">❌ 不正解</span>';
+    var ansHtml=r.ok?'':'<div class="swrap text-slate-300 font-bold">あなたの解答：'+esc(r.uDisp)+'</div><div class="swrap text-emerald-300 font-extrabold">正解：'+esc(r.aDisp)+'</div>';
+    det.innerHTML=
+      '<summary class="list-none cursor-pointer flex items-start justify-between gap-2">'+
+      '<div class="flex items-start gap-2">'+bdg+'<span class="swrap text-xs font-bold text-white leading-relaxed">Q'+it.n+'. '+esc(q[2])+'</span></div>'+
+      '<span class="text-slate-400 text-xs shrink-0">▼</span></summary>'+
+      '<div class="mt-2.5 pt-2.5 border-t border-slate-800 space-y-1.5 text-xs">'+
+      '<div class="text-emerald-300 font-extrabold">📂 '+esc(GENRES[q[0]])+'</div>'+
+      ansHtml+
+      '<div class="swrap text-slate-200 leading-relaxed pt-1">💡 '+esc(q[5])+'</div></div>';
+    box.appendChild(det);
+  });
+}
+
+/* ===== 8. イベント登録 ===== */
+syncModeUI();
+
+$('btn-kickoff').onclick=function(){playWhistle();showScr('scr-mode');};
+$('btn-back-title').onclick=function(){playTap();showScr('scr-title');};
+$('btn-sound').onclick=function(){
+  sfxOn=!sfxOn;
+  var b=$('btn-sound');
+  b.textContent=sfxOn?'🔊 効果音ON':'🔇 効果音OFF';
+  b.className=sfxOn
+    ?'px-3 py-2 rounded-xl bg-slate-800/90 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold active:scale-95 transition cursor-pointer whitespace-nowrap'
+    :'px-3 py-2 rounded-xl bg-slate-800/90 border border-slate-600 text-slate-400 text-xs font-extrabold active:scale-95 transition cursor-pointer whitespace-nowrap';
+  if(sfxOn)playTap();
+};
+
+document.querySelectorAll('.cnt-btn').forEach(function(b){
+  b.onclick=function(){playTap();st.cnt=parseInt(b.getAttribute('data-cnt'),10);syncModeUI();};
+});
+
+function openPass(){
+  $('err-pass').classList.add('hidden');
+  $('inp-pass').value='';
+  $('mdl-pass').classList.remove('hidden');
+}
+$('btn-basic').onclick=function(){playTap();startQuiz('basic');};
+$('btn-coach').onclick=function(){playTap();if(st.unlocked)startQuiz('coach');else openPass();};
+$('btn-master').onclick=function(){playTap();if(st.unlocked)startQuiz('master');else openPass();};
+$('btn-open-pass').onclick=function(){playTap();if(!st.unlocked)openPass();};
+$('btn-pass-no').onclick=function(){playTap();$('mdl-pass').classList.add('hidden');};
+$('btn-pass-ok').onclick=function(){
+  if(checkSerialOrPass($('inp-pass').value)){
+    st.unlocked=true;saveUnlock();syncModeUI();playUnlock();
+    $('mdl-pass').classList.add('hidden');
+  }else{
+    playNg();$('err-pass').classList.remove('hidden');
+  }
+};
+$('inp-pass').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('btn-pass-ok').click();}};
+
+$('btn-submit').onclick=submitManual;
+$('btn-next').onclick=function(){
+  playTap();
+  scrollTopMost();
+  st.idx++;
+  if(st.idx>=st.deck.length)showResult();else renderQ();
+};
+
+$('btn-quit').onclick=function(){playTap();$('mdl-quit').classList.remove('hidden');};
+$('btn-quit-no').onclick=function(){playTap();$('mdl-quit').classList.add('hidden');};
+$('btn-quit-ok').onclick=function(){playTap();$('mdl-quit').classList.add('hidden');showScr('scr-mode');};
+
+$('tab-wrong').onclick=function(){playTap();st.filter='wrong';renderReviews();};
+$('tab-all').onclick=function(){playTap();st.filter='all';renderReviews();};
+$('btn-retry').onclick=function(){playTap();startQuiz(st.mode);};
+$('btn-modes').onclick=function(){playTap();showScr('scr-mode');};
+});
+</script>
+</body>
+</html>
