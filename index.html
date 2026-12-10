@@ -330,8 +330,8 @@ svg{max-width:100%;height:auto;display:block}
 document.addEventListener('DOMContentLoaded',function(){
 'use strict';
 
-/* ===== 1. Web Audio API 効果音 ===== */
-var actx=null,sfxOn=true;
+/* ===== 1. Web Audio API 効果音（iPhone Safari完全対応・高明瞭版） ===== */
+var actx=null,sfxOn=true,audioUnlocked=false;
 function getCtx(){
   try{
     var C=window.AudioContext||window.webkitAudioContext;
@@ -341,41 +341,63 @@ function getCtx(){
     return actx;
   }catch(e){return null;}
 }
+function unlockAudio(){
+  var c=getCtx();
+  if(!c||audioUnlocked)return;
+  try{
+    if(c.state==='suspended')c.resume();
+    var buf=c.createBuffer(1,1,22050);
+    var src=c.createBufferSource();
+    src.buffer=buf;
+    src.connect(c.destination);
+    src.start(0);
+    audioUnlocked=true;
+  }catch(e){}
+}
+['touchstart','pointerdown','mousedown','keydown'].forEach(function(ev){
+  document.addEventListener(ev,unlockAudio,{passive:true});
+});
 function tone(f,off,dur,tp,g,ef){
   if(!sfxOn)return;
   try{
     var c=getCtx();if(!c)return;
-    var t=c.currentTime+(off||0),o=c.createOscillator(),gn=c.createGain();
-    o.type=tp||'sine';o.frequency.setValueAtTime(f,t);
-    if(ef)o.frequency.exponentialRampToValueAtTime(ef,t+dur);
-    gn.gain.setValueAtTime(.0001,t);
-    gn.gain.linearRampToValueAtTime(g||.14,t+.015);
-    gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    o.connect(gn);gn.connect(c.destination);o.start(t);o.stop(t+dur+.01);
+    var play=function(){
+      var t=c.currentTime+(off||0),o=c.createOscillator(),gn=c.createGain();
+      o.type=tp||'triangle';o.frequency.setValueAtTime(f,t);
+      if(ef)o.frequency.exponentialRampToValueAtTime(ef,t+dur);
+      gn.gain.setValueAtTime(.001,t);
+      gn.gain.linearRampToValueAtTime(g||.38,t+.012);
+      gn.gain.exponentialRampToValueAtTime(.001,t+dur);
+      o.connect(gn);gn.connect(c.destination);o.start(t);o.stop(t+dur+.02);
+    };
+    if(c.state==='suspended'){c.resume().then(play);}else{play();}
   }catch(e){}
 }
 function playWhistle(){
   if(!sfxOn)return;
   try{
     var c=getCtx();if(!c)return;
-    var t=c.currentTime,d=.62;
-    var o1=c.createOscillator(),o2=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),mg=c.createGain();
-    o1.type='sine';o2.type='triangle';lfo.type='sine';
-    o1.frequency.setValueAtTime(2740,t);o1.frequency.exponentialRampToValueAtTime(2970,t+.06);o1.frequency.exponentialRampToValueAtTime(2560,t+d);
-    o2.frequency.setValueAtTime(2880,t);o2.frequency.exponentialRampToValueAtTime(3090,t+.06);o2.frequency.exponentialRampToValueAtTime(2680,t+d);
-    lfo.frequency.setValueAtTime(42,t);lg.gain.setValueAtTime(70,t);
-    lfo.connect(lg);lg.connect(o1.frequency);lg.connect(o2.frequency);
-    mg.gain.setValueAtTime(.001,t);mg.gain.linearRampToValueAtTime(.22,t+.03);mg.gain.setValueAtTime(.2,t+d-.1);mg.gain.exponentialRampToValueAtTime(.0001,t+d);
-    o1.connect(mg);o2.connect(mg);mg.connect(c.destination);
-    o1.start(t);o2.start(t);lfo.start(t);o1.stop(t+d);o2.stop(t+d);lfo.stop(t+d);
+    var play=function(){
+      var t=c.currentTime,d=.62;
+      var o1=c.createOscillator(),o2=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),mg=c.createGain();
+      o1.type='sine';o2.type='triangle';lfo.type='sine';
+      o1.frequency.setValueAtTime(2740,t);o1.frequency.exponentialRampToValueAtTime(2970,t+.06);o1.frequency.exponentialRampToValueAtTime(2560,t+d);
+      o2.frequency.setValueAtTime(2880,t);o2.frequency.exponentialRampToValueAtTime(3090,t+.06);o2.frequency.exponentialRampToValueAtTime(2680,t+d);
+      lfo.frequency.setValueAtTime(42,t);lg.gain.setValueAtTime(70,t);
+      lfo.connect(lg);lg.connect(o1.frequency);lg.connect(o2.frequency);
+      mg.gain.setValueAtTime(.001,t);mg.gain.linearRampToValueAtTime(.28,t+.03);mg.gain.setValueAtTime(.25,t+d-.1);mg.gain.exponentialRampToValueAtTime(.001,t+d);
+      o1.connect(mg);o2.connect(mg);mg.connect(c.destination);
+      o1.start(t);o2.start(t);lfo.start(t);o1.stop(t+d);o2.stop(t+d);lfo.stop(t+d);
+    };
+    if(c.state==='suspended'){c.resume().then(play);}else{play();}
   }catch(e){}
 }
-function playTap(){tone(740,0,.06,'sine',.12,980);}
-function playStep(i){var s=[523.25,587.33,659.25,783.99,880];tone(s[Math.min(i,4)],0,.11,'triangle',.15);}
-function playOk(){tone(659.25,0,.13,'sine',.17);tone(880,.11,.28,'sine',.19);}
-function playNg(){tone(164.81,0,.16,'triangle',.18,150);tone(130.81,.14,.28,'triangle',.18,118);}
-function playUnlock(){tone(523.25,0,.1,'sine',.15);tone(659.25,.09,.1,'sine',.15);tone(783.99,.18,.1,'sine',.15);tone(1046.5,.27,.3,'sine',.18);}
-function playFanfare(){tone(523.25,0,.12,'triangle',.15);tone(659.25,.11,.12,'triangle',.15);tone(783.99,.22,.12,'triangle',.15);tone(1046.5,.34,.42,'triangle',.2);}
+function playTap(){tone(1046.5,0,.07,'triangle',.32,1318.5);}
+function playStep(i){var s=[1046.5,1174.66,1318.51,1567.98,1760];tone(s[Math.min(i,4)],0,.12,'triangle',.36);}
+function playOk(){tone(1318.51,0,.13,'triangle',.42);tone(1760,.11,.32,'triangle',.45);}
+function playNg(){tone(329.63,0,.17,'sawtooth',.28,293.66);tone(261.63,.15,.3,'sawtooth',.28,220);}
+function playUnlock(){tone(1046.5,0,.1,'triangle',.36);tone(1318.51,.09,.1,'triangle',.36);tone(1567.98,.18,.1,'triangle',.36);tone(2093,.27,.32,'triangle',.42);}
+function playFanfare(){tone(1046.5,0,.12,'triangle',.36);tone(1318.51,.11,.12,'triangle',.36);tone(1567.98,.22,.12,'triangle',.36);tone(2093,.34,.45,'triangle',.44);}
 
 /* ===== 2. ネタバレなしSVG図解（16種） ===== */
 var SS='style="width:100%;max-width:260px;height:auto;display:block;margin:0 auto"';
